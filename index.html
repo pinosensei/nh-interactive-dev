@@ -1470,7 +1470,33 @@ function addXP(n){
 }
 function updateStats(){$("xpValue").textContent=xp;$("levelValue").textContent=Math.floor(xp/250)+1;$("studiedCount").textContent=studied.size;$("favoriteCount").textContent=favorites.size;$("wrongCount").textContent=wrong.size;$("progressText").textContent=`${studied.size} of ${words.length} words studied`;$("progressBar").style.width=`${words.length?studied.size/words.length*100:0}%`}
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1100)}
-function speak(text){if(!window.speechSynthesis||$("soundBtn").dataset.off==="1")return;const u=new SpeechSynthesisUtterance(text);u.lang="en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}
+/* ---- NH TTS voice selection (Web Speech API only) ---- */
+const nhTTS={voice:null,rate:0.92,pitch:1};
+function nhPickVoice(){
+  if(!window.speechSynthesis)return null;
+  const vs=speechSynthesis.getVoices()||[];if(!vs.length)return null;
+  const isUS=v=>/^en[-_]US$/i.test(v.lang||"");
+  /* Known FEMALE en-US voice names, best first (gender is not exposed by the API) */
+  const female=[/\bAria\b.*Natural/i,/\bJenny\b.*Natural/i,/\bAva\b.*Natural/i,/\bEmma\b.*Natural/i,/\bMichelle\b.*Natural/i,
+    /\bAria\b/i,/\bJenny\b/i,/\bAva\b/i,/\bEmma\b/i,/\bMichelle\b/i,
+    /\bSamantha\b/i,/\bAllison\b/i,/\bSusan\b/i,/\bZoe\b/i,/\bNicky\b/i,/\bJoelle\b/i,
+    /Google US English/i,/\bZira\b/i];
+  for(const re of female){const v=vs.find(v=>isUS(v)&&re.test(v.name));if(v)return v}
+  /* Known MALE names, avoided in the fallbacks below when possible */
+  const male=/\b(David|Mark|Guy|Andrew|Brian|Christopher|Eric|Roger|Steffan|Davis|Tony|Jason|Alex|Fred|Aaron|Tom|Evan|Nathan|Ralph|Albert|Junior)\b/i;
+  return vs.find(v=>isUS(v)&&!male.test(v.name)&&/natural|online|neural/i.test(v.name))
+      ||vs.find(v=>isUS(v)&&!male.test(v.name))
+      ||vs.find(isUS)
+      ||vs.find(v=>/^en/i.test(v.lang||""))
+      ||null; /* null = browser default */
+}
+function nhLoadVoices(){nhTTS.voice=nhPickVoice()}
+if(window.speechSynthesis){
+  nhLoadVoices();
+  if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",nhLoadVoices);
+  else speechSynthesis.onvoiceschanged=nhLoadVoices;
+}
+function speak(text){if(!window.speechSynthesis||$("soundBtn").dataset.off==="1")return;if(!nhTTS.voice)nhLoadVoices();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";if(nhTTS.voice){u.voice=nhTTS.voice;u.lang=nhTTS.voice.lang}u.rate=nhTTS.rate;u.pitch=nhTTS.pitch;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function wordKey(w){return typeof w==="string"?w:en(w)}
 function markStudied(w){
   const key=wordKey(w),wasNew=!studied.has(key);
