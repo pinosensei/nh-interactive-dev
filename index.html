@@ -1574,8 +1574,9 @@ function renderFlashcards(arr,container){
     const fav=favorites.has(x.english);
     const reading=x.reading?`<div>${x.reading}</div>`:"";
     const meta=`<div class="word-meta"><span class="word-chip">${x.category||"word"}</span><span class="word-chip">${x.section||"Main Lesson"}</span></div>`;
-    const exampleEN=x.exampleEN||x.example||"";
-    const exampleJP=x.exampleJP||"";
+    const practice=grade==="nh3"?window.NH3_FILL_PRACTICE?.[x.id]:null;
+    const exampleEN=practice?.exampleEN||x.exampleEN||x.example||"";
+    const exampleJP=practice?.exampleJP||x.exampleJP||"";
     const exampleBlock=exampleEN?`<div class="smart-example"><span class="smart-example-label">Example / 例文</span><div class="smart-example-en">${exampleEN}</div>${exampleJP?`<div class="smart-example-jp">${exampleJP}</div>`:""}${x.tip?`<div class="smart-tip">💡 ${x.tip}</div>`:""}</div>`:"";
     const front=flashDirection==="en-jp"?`<div class="flash-emoji">${x.emoji||"📝"}</div><div class="flash-word">${x.english}</div>${meta}`:`<div class="flash-word">${x.japanese}</div>${reading}${meta}`;
     const back=flashDirection==="en-jp"?`<div class="flash-word">${x.japanese}</div>${reading}${exampleBlock}`:`<div class="flash-emoji">${x.emoji||"📝"}</div><div class="flash-word">${x.english}</div>${exampleBlock}`;
