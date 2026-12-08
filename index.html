@@ -1703,7 +1703,7 @@ const NH_CUSTOM_ACTIVE_KEY = "nhCustomAvatarActive_v1";
 const NH_CUSTOM_BASE_FILE = "new-custom-avatar-base.png";
 const nhCustomPart = (id,name,price=0)=>({id,name,price});
 const nhCustomSeries = (prefix,label,count,prices=[])=>Array.from({length:count},(_,i)=>nhCustomPart(prefix+(i+1),label+" "+(i+1),prices[i]));
-const NH_CUSTOM_PARTS = {
+const NH_CUSTOM_PARTS_BEFORE_PRICING = {
   hair:nhCustomSeries("hair","Hair",6,[0,150,200,250,300,350]),
   eyes:nhCustomSeries("eyes","Eyes",8,[0,100,200,200,300,300,350,350]),
   mouth:nhCustomSeries("mouth","Mouth",6),
@@ -1714,6 +1714,22 @@ const NH_CUSTOM_PARTS = {
   face:[nhCustomPart("none","None"),nhCustomPart("freckles","Freckles"),nhCustomPart("blush","Blush")]
 };
 const NH_CUSTOM_DEFAULT = {hair:"hair1",eyes:"eyes1",mouth:"mouth1",clothes:"clothes1",pants:"pants1",shoes:"shoes1",accessories:"none",face:"none"};
+// Keep existing prices. Every real item outside the free Mouth and Face tabs now has a price.
+const nhWearablePrices={
+ hair1:100,eyes1:80,pants1:100,shoes1:100,shoes3:135,shoes5:160,
+ "denim-pants":130,"olive-cargos":140,"navy-track-pants":120,"khaki-rollups":110,
+ "rust-wide-corduroys":150,"sandstone-hiking-pants":170,"peach-racing-joggers":160,
+ "ocean-runners":150,"cherry-canvas":130,"sand-skate-shoes":150,"sunny-rain-boots":150,
+ "midnight-mary-janes":130,"checker-skate-slip-ons":140,"blossom-ribbon-sneakers":160,
+ "round-glasses":90,"square-glasses":100,"star-hair-clip":65,"gold-earring":75,
+ "pearl-studs":80,"rose-bow-tie":80,"rocket-lapel-pin":70
+};
+const nhTopPrices=[90,100,120,110,120,125,145,110,125,135,145,140,150,155,165,155,160,150];
+const NH_CUSTOM_PARTS=Object.fromEntries(Object.entries(NH_CUSTOM_PARTS_BEFORE_PRICING).map(([kind,parts])=>[
+ kind,parts.map((part,i)=>kind==="mouth"||kind==="face"||part.id==="none"?part:
+  {...part,price:part.price||nhWearablePrices[part.id]||(kind==="clothes"?nhTopPrices[i]:120)})
+]));
+const nhIsWardrobeStarter=(kind,part)=>part.price>0&&NH_CUSTOM_DEFAULT[kind]===part.id;
 // Original vector wardrobe artwork fitted to the viewport and toe/cuff anchors of Pants 1 and Shoe 5.
 const nhPantFit="M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z";
 const nhWardrobePants=(base,light,dark,seam,style)=>{
@@ -1763,7 +1779,9 @@ function nhOwnedParts(kind){
   }catch(_){return []}
   return kind==="hair"?nhOwnedHairs:kind==="eyes"?nhOwnedEyes:[];
 }
-const nhCustomOwned = (kind,part)=>!part.price||nhOwnedParts(kind).includes(part.id);
+const nhPreviouslySavedWearables=new Set();
+const nhCustomOwned = (kind,part)=>!part.price||nhIsWardrobeStarter(kind,part)||nhOwnedParts(kind).includes(part.id)||
+  (kind!=="hair"&&kind!=="eyes"&&nhPreviouslySavedWearables.has(part.id));
 function nhRefreshWardrobeWallet(){
   for(const id of ["avatarCoinValue","nhCustomCoinValue","nhShopCoinValue"]){
     const label=$(id);
@@ -1821,8 +1839,19 @@ function nhNormalizeCustomLook(x={}){
 let nhSavedCustomLook=null;
 try{
   const raw=localStorage.getItem(NH_CUSTOM_LOOK_KEY);
-  if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))nhSavedCustomLook=nhNormalizeCustomLook(parsed)}
-}catch(_){/* legacy or malformed look: retain all other settings */}
+  const parsed=raw?JSON.parse(raw):null;
+  if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed)){
+    // Grandfather saved pieces that were genuinely free before this price update. Never debit coins on load.
+    for(const kind of ["clothes","pants","shoes","accessories"]){
+      const old=NH_CUSTOM_PARTS_BEFORE_PRICING[kind].find(p=>p.id===parsed[kind]);
+      if(old&&!old.price&&old.id!=="none"&&old.id!==NH_CUSTOM_DEFAULT[kind])nhPreviouslySavedWearables.add(old.id);
+    }
+    nhSavedCustomLook=nhNormalizeCustomLook(parsed);
+    const already=nhOwnedParts("wardrobe");
+    const carry=Array.from(nhPreviouslySavedWearables).filter(id=>!already.includes(id));
+    if(carry.length)localStorage.setItem(NH_WARDROBE_OWNED_KEY,JSON.stringify([...already,...carry]));
+  }
+}catch(_){/* Keep other student settings untouched even if a look cannot be read or saved. */}
 let nhCustomIsEquipped=!!nhSavedCustomLook&&localStorage.getItem(NH_CUSTOM_ACTIVE_KEY)==="1";
 let nhCustomDraft=null;
 let nhCustomSection="hair";
@@ -1903,7 +1932,7 @@ function nhRenderCustomOptions(){
     }
     const label=document.createElement("strong");label.textContent=part.name;card.append(label);
     const status=document.createElement("small");
-    status.textContent=selected?"✓ Selected":part.price?(owned?"✓ Owned":"🪙 "+part.price):"Free";
+    status.textContent=selected?"✓ Selected":nhIsWardrobeStarter(kind,part)?"✓ Starter":part.price?(owned?"✓ Owned":"🪙 "+part.price):"Free";
     card.append(status);
     card.onclick=async()=>{
       if(!nhCustomDraft)return;
