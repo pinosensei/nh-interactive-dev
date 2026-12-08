@@ -321,162 +321,6 @@ overflow-y:auto;
   object-fit:contain;
   display:block;
 }
- .nh-custom-avatar-preview{
-  width:100%;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-
-.nh-custom-avatar-preview img{
-  width:auto;
-  height:420px;
-  max-width:100%;
-  object-fit:contain;
-  display:block;
-}   
-.nh-custom-editor-layout{
-  display:grid;
-  grid-template-columns:300px 1fr;
-  gap:28px;
-  align-items:start;
-  width:100%;
-}
-
-.nh-custom-editor-preview{
-  position:relative;
-  min-height:440px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--soft);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:16px;
-}
-
-.nh-custom-editor-preview img{
-  width:100%;
-  height:410px;
-  object-fit:contain;
-  display:block;
-}
-  .nh-custom-editor-preview .nh-custom-hair-layer{
-    position:absolute;
-    width:56%;
-    height:auto;
-    top:-1px;
-    left:22%;
-    object-fit:contain;
-    pointer-events:none;
-    z-index:2;
-}
-
-   .nh-custom-editor-preview .nh-custom-eyes-layer{
-  position:absolute;
-  width:41%;
-  height:auto;
-  top:20%;
-  left:29.5%;
-  object-fit:contain;
-  pointer-events:none;
-  z-index:3;
-}
-    .nh-custom-editor-preview .nh-custom-mouth-layer{
-  position:absolute;
-  width:16%;
-  height:auto;
-  top:27%;
-  left:42.5%;
-  object-fit:contain;
-  pointer-events:none;
-  z-index:4;
-}
-
-  .nh-custom-editor-preview .nh-custom-clothes-layer{
-  position:absolute;
-  width:54%;
-  height:42%;
-  top:28%;
-  left:23.5%;
-  transform:scaleX(0.96) scaleY(1.12);
-  object-fit:contain;
-  pointer-events:none;
-  z-index:2;
-}
-  /* PANTS LAYER */
-/* PANTS LAYER */
-.nh-custom-editor-preview .nh-custom-pants-layer{
-  position:absolute;
-  width:70%;
-  height:39%;
-  top:49%;
-  left:15%;
-  object-fit:contain;
-  pointer-events:none;
-  z-index:1;
-}
-
-/* SHOES LAYER */
-.nh-custom-editor-preview .nh-custom-shoes-layer{
-  position:absolute;
-  width:50%;
-  height:20%;
-  top:77.5%;
-  left:24%;
-  object-fit:contain;
-  pointer-events:none;
-  z-index:4;
-} 
- .nh-custom-base{
-  position:relative;
-  z-index:0;
-  transform:scale(1.05);
-}
-.nh-arm-mask{
-  display:none;
-  position:absolute;
-  width:30px;
-  height:30px;
-  background:red;
-  z-index:1;
-  pointer-events:none;
-}
-
-.nh-arm-mask-left{
-  left:29.5%;
-  top:57%;
-}
-
-.nh-arm-mask-right{
-  right:29.5%;
-  top:57%;
-}
-.nh-custom-editor-options{
-  min-width:0;
-}
-
-    /* Custom Avatar option grid */
-#nhCustomOptionGrid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:12px;
-    margin-top:14px;
-}
-
-#nhCustomOptionGrid .nh-character-card{
-    width:auto;
-    min-height:150px;
-    padding:10px;
-    margin:0;
-    cursor:pointer;
-}
-
-#nhCustomOptionGrid .nh-character-card img{
-    width:100%;
-    height:110px;
-    object-fit:contain;
-}
 .nh-character-card strong{
   color:var(--text);
   font-size:14px;
@@ -954,6 +798,7 @@ overflow-y:auto;
   <div class="dashboard-hero">
     <div id="nhHomeAvatar" class="nh-dashboard-avatar" aria-label="Current avatar">
   <img id="nhHomeAvatarImage" src="boy free character.png" alt="Free Boy">
+  <div id="nhHomeCustomAvatar" class="nh-look-stage nh-home-look hidden" role="img" aria-label="Your custom avatar"></div>
       <button id="avatarSpeech" type="button">Let's learn English<br>and have fun! 😊</button>
 </div>
     <div>
@@ -1357,30 +1202,27 @@ overflow-y:auto;
   <button type="button" class="nh-avatar-tab" data-tab="clothes">👕 Clothes</button>
   <button type="button" class="nh-avatar-tab" data-tab="pants">👖 Pants</button>
   <button type="button" class="nh-avatar-tab" data-tab="accessories">🎩 Accessories</button>
+  <button type="button" class="nh-avatar-tab" data-tab="face">😊 Face</button>
   <button type="button" class="nh-avatar-tab" data-tab="eyes">👀 Eyes</button>
   <button type="button" class="nh-avatar-tab" data-tab="mouth">💋 Mouth</button>
  <button type="button" class="nh-avatar-tab" data-tab="shoes">👟 Shoes</button>
 </div>
   <div id="nhCharacterGrid" class="nh-character-grid"></div>
 <div id="nhCustomAvatarEditor" class="hidden">
-
-<div class="nh-custom-editor-layout">
-
-  <div class="nh-custom-editor-preview">
-    <img class="nh-custom-base" src="new-custom-avatar-base.png" alt="Custom Avatar">
-    <div class="nh-arm-mask nh-arm-mask-left"></div>
-<div class="nh-arm-mask nh-arm-mask-right"></div>
+  <button type="button" id="nhCustomBack">← Characters / キャラクター</button>
+  <div class="nh-avatar-editor-shell">
+    <div class="nh-avatar-studio">
+      <p class="nh-custom-wallet">🪙 <b id="nhCustomCoinValue">0</b> coins</p>
+      <div id="nhCustomStage" class="nh-look-stage" role="img" aria-label="Custom avatar preview"></div>
+      <div class="nh-custom-toolbar">
+        <button type="button" id="nhCustomSave">Save &amp; Equip</button>
+        <button type="button" id="nhCustomReset">Reset</button>
+      </div>
+      <p id="nhCustomStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div id="nhCustomOptionGrid" aria-label="Customization options"></div>
   </div>
-
-<div id="nhCustomEditorOptions" class="nh-custom-editor-options">
- 
-
-<div id="nhCustomOptionGrid"></div>
-  </div>
-
 </div>
-</div>
-    
     </div>
     </div>
   </div>
@@ -1404,6 +1246,7 @@ overflow-y:auto;
       <p><strong>My Characters</strong></p>
       <small>マイキャラクター</small>
 
+      <div id="nhOwnedWardrobeSummary" class="nh-owned-wardrobe hidden"></div>
       <div id="nhInventoryGrid" class="nh-inventory-grid"></div>
     </div>
 
@@ -1854,9 +1697,277 @@ let nhEquippedCharacter =
   localStorage.getItem(NH_AVATAR_EQUIPPED_KEY) ||
   'boy free character';
 
+// Layered custom avatar: the draft stays separate from the saved look and the regular character.
+const NH_CUSTOM_LOOK_KEY = "nhCustomAvatarLook_v1";
+const NH_CUSTOM_ACTIVE_KEY = "nhCustomAvatarActive_v1";
+const NH_CUSTOM_BASE_FILE = "new-custom-avatar-base.png";
+const nhCustomPart = (id,name,price=0)=>({id,name,price});
+const nhCustomSeries = (prefix,label,count,prices=[])=>Array.from({length:count},(_,i)=>nhCustomPart(prefix+(i+1),label+" "+(i+1),prices[i]));
+const NH_CUSTOM_PARTS = {
+  hair:nhCustomSeries("hair","Hair",6,[0,150,200,250,300,350]),
+  eyes:nhCustomSeries("eyes","Eyes",8,[0,100,200,200,300,300,350,350]),
+  mouth:nhCustomSeries("mouth","Mouth",6),
+  clothes:nhCustomSeries("clothes","Top",18),
+  pants:[...nhCustomSeries("pants","Pants",1),nhCustomPart("denim-pants","Washed Denim"),nhCustomPart("olive-cargos","Olive Cargos"),nhCustomPart("navy-track-pants","Navy Track Pants"),nhCustomPart("tailored-slate-chinos","Slate Chinos",120),nhCustomPart("khaki-rollups","Rolled Khakis"),nhCustomPart("cranberry-plaid-trousers","Cranberry Plaid",150),nhCustomPart("midnight-pinstripe-formals","Midnight Pinstripe",200),nhCustomPart("rust-wide-corduroys","Rust Corduroys"),nhCustomPart("storm-panel-tech-pants","Storm Tech Pants",180),nhCustomPart("sandstone-hiking-pants","Sandstone Hikers"),nhCustomPart("festival-patchwork-joggers","Festival Patchwork",220),nhCustomPart("moondust-space-joggers","Moondust Joggers",250),nhCustomPart("peach-racing-joggers","Peach Racing Joggers")],
+  shoes:[...[1,3,5].map(i=>nhCustomPart("shoes"+i,"Shoes "+i)),nhCustomPart("ocean-runners","Ocean Runners"),nhCustomPart("cherry-canvas","Cherry Canvas"),nhCustomPart("sand-skate-shoes","Sand Skate Shoes"),nhCustomPart("varsity-high-tops","Varsity High-Tops",140),nhCustomPart("canyon-hiking-boots","Canyon Hiking Boots",180),nhCustomPart("sunny-rain-boots","Sunny Rain Boots"),nhCustomPart("midnight-mary-janes","Midnight Mary Janes"),nhCustomPart("checker-skate-slip-ons","Checker Skate Slip-Ons"),nhCustomPart("frost-puffer-boots","Frost Puffer Boots",190),nhCustomPart("neon-dial-trainers","Neon Dial Trainers",250),nhCustomPart("lightning-race-shoes","Lightning Race Shoes",230),nhCustomPart("blossom-ribbon-sneakers","Blossom Ribbon Sneakers"),nhCustomPart("zip-pit-boots","Zip Pit Boots",240)],
+  accessories:[nhCustomPart("none","None"),nhCustomPart("round-glasses","Round Glasses"),nhCustomPart("square-glasses","Square Glasses"),nhCustomPart("star-hair-clip","Star Hair Clip"),nhCustomPart("gold-earring","Gold Hoop"),nhCustomPart("amber-aviators","Amber Aviators",100),nhCustomPart("pearl-studs","Pearl Studs"),nhCustomPart("midnight-headphones","Midnight Headphones",180),nhCustomPart("rose-bow-tie","Rose Bow Tie"),nhCustomPart("racing-headband","Racing Headband",90),nhCustomPart("rocket-lapel-pin","Rocket Lapel Pin")],
+  face:[nhCustomPart("none","None"),nhCustomPart("freckles","Freckles"),nhCustomPart("blush","Blush")]
+};
+const NH_CUSTOM_DEFAULT = {hair:"hair1",eyes:"eyes1",mouth:"mouth1",clothes:"clothes1",pants:"pants1",shoes:"shoes1",accessories:"none",face:"none"};
+// Original vector wardrobe artwork fitted to the viewport and toe/cuff anchors of Pants 1 and Shoe 5.
+const nhPantFit="M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z";
+const nhWardrobePants=(base,light,dark,seam,style)=>{
+ const common='<path d="M87 66Q180 89 282 66L274 41Q185 52 95 41ZM39 468Q93 480 132 473L126 493Q80 492 43 485ZM241 475Q295 480 330 469L326 488Q284 495 246 492Z" fill="'+dark+'" stroke="'+seam+'" stroke-width="2"/><path d="M180 78Q178 124 185 170M193 79L191 132Q190 149 183 149M98 73Q82 109 59 129M269 73Q287 108 307 128" fill="none" stroke="'+seam+'" stroke-width="3"/><path d="M176 69q-10 22-9 56m23-55q12 26 11 55" fill="none" stroke="'+dark+'" stroke-width="5" stroke-linecap="round"/><path d="M42 199Q84 253 112 286Q138 265 169 227Q136 308 96 338Q66 300 42 199ZM209 223Q239 265 265 280Q290 245 318 204Q308 285 279 324Q250 302 209 223ZM39 367Q84 405 137 366L159 380Q107 428 45 403ZM213 375Q260 407 335 363L347 380Q287 428 218 402ZM45 436Q107 452 153 421L147 444Q105 469 55 453ZM213 439Q263 461 334 428L328 452Q274 478 223 460Z" fill="'+light+'" opacity=".44"/>';
+ const trim={
+  denim:'<path d="M94 82Q74 124 54 133M269 82q21 37 42 51M185 174q-32 74-38 143m41-145q29 83 33 142M46 281l-16 80 4 81m295-164 15 68-4 94" fill="none" stroke="#dec69f" stroke-width="2.4" stroke-dasharray="5 6"/><path d="M64 102h32l-7 20H61m239 3h-29l-8-21h30" fill="none" stroke="#d5b789" stroke-width="2.3"/><circle cx="185" cy="69" r="5.5" fill="#d8b87b"/>',
+  cargo:'<path d="M25 221l57 16-16 66q-4 12-16 8l-33-12zm256 17 57-16 12 75-35 14q-10 4-15-9z" fill="#68764b" stroke="#303d29" stroke-width="3"/><path d="M24 218l59 16-7 20-57-17zM281 234l58-17 9 20-61 17z" fill="#a5a17a" stroke="#3a492d" stroke-width="3"/><circle cx="54" cy="240" r="4" fill="#474d37"/><circle cx="317" cy="240" r="4" fill="#474d37"/>',
+  track:'<path d="M68 74Q50 110 48 170L27 299 18 338 15 402 39 471m267-399q22 59 24 105l20 116 10 45 2 64-26 69" fill="none" stroke="#63dbec" stroke-width="15"/><path d="M76 78Q61 120 58 170L37 299 29 340 28 400 48 468m248-390q20 54 24 99l20 116 9 47 1 60-24 68" fill="none" stroke="#e5fbff" stroke-width="3.5"/><path d="M99 184h26m-26 7h18" stroke="#8ceaf5" stroke-width="3" stroke-linecap="round"/>'
+ }[style];
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367 550"><defs><linearGradient id="p" x2="1" y2=".12" gradientUnits="objectBoundingBox"><stop stop-color="'+dark+'"/><stop offset=".29" stop-color="'+base+'"/><stop offset=".57" stop-color="'+dark+'"/><stop offset=".80" stop-color="'+base+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient><clipPath id="c"><path d="'+nhPantFit+'"/></clipPath></defs><path d="'+nhPantFit+'" fill="url(#p)" stroke="'+seam+'" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#c)">'+common+trim+'</g></svg>';
+};
+const nhShoeFit="M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z";
+const nhWardrobeShoes=(upper,shade,trim,sole,style)=>{
+ const laces=style==='strap'?'<path d="M73 94Q95 79 129 87L137 101Q107 93 78 109Z" fill="'+trim+'" stroke="#302e3b" stroke-width="2.5"/><path d="M77 110Q102 97 135 102L139 115Q115 110 84 121Z" fill="'+sole+'" stroke="#302e3b" stroke-width="2.5"/>':'<path d="M80 106q20-10 43-5m-36-9q18-8 42-2m-31-10q16-5 34 2m-54 34q23-9 53-3" fill="none" stroke="'+sole+'" stroke-width="6" stroke-linecap="round"/><path d="M115 82Q95 66 80 77Q75 83 89 85Q100 85 117 79Q127 67 142 72Q153 80 142 84Q134 87 117 79L139 102M117 79l-16 24" fill="none" stroke="'+sole+'" stroke-width="4.5" stroke-linecap="round"/>';
+ const design=style==='canvas'?'<path d="M34 154Q43 130 72 122Q91 117 110 130L115 148Q86 163 34 154Z" fill="'+sole+'" stroke="#302e3b" stroke-width="2.4"/><path d="M148 88q21 8 45-18m-45 30q22 3 47-17" fill="none" stroke="'+trim+'" stroke-width="2.8"/>':
+ style==='strap'?'<path d="M138 120q34 4 61-19l-3 14q-21 21-51 19z" fill="'+trim+'" stroke="#302e3b" stroke-width="2"/><path d="M51 144l13-10m0 13 12-9m2 11 10-8" stroke="'+shade+'" stroke-width="2.5" stroke-linecap="round"/>':
+ '<path d="M141 115q31-1 57-26l1 14q-15 18-50 27z" fill="'+trim+'" stroke="#302e3b" stroke-width="2"/><path d="M155 137q27-3 44-17" fill="none" stroke="'+trim+'" stroke-width="4"/><path d="M42 148q23-18 50-14" fill="none" stroke="'+trim+'" stroke-width="3"/>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 191.42"><defs><linearGradient id="s" x1=".2" y1="0" x2=".6" y2="1"><stop stop-color="'+upper+'"/><stop offset="1" stop-color="'+shade+'"/></linearGradient><clipPath id="c"><path d="'+nhShoeFit+'"/></clipPath><g id="shoe"><path d="'+nhShoeFit+'" fill="url(#s)" stroke="#302e3b" stroke-width="3.5" stroke-linejoin="round"/><g clip-path="url(#c)"><path d="M88 51Q114 39 158 45L169 67L157 87L88 78Z" fill="'+sole+'" stroke="#302e3b" stroke-width="2.5"/><path d="M43 150Q67 117 108 119Q127 124 137 148Q97 170 42 158Z" fill="'+upper+'" stroke="#302e3b" stroke-width="2"/>'+design+laces+'<path d="M24 159Q57 181 122 164Q151 158 165 151Q185 149 207 131L209 150Q185 171 161 175Q138 189 86 192Q41 195 26 176Z" fill="'+sole+'" stroke="#302e3b" stroke-width="2.7"/><path d="M23 174Q58 195 125 178Q151 173 167 166Q187 160 210 145V162L172 179Q121 194 81 194Q42 195 24 181Z" fill="'+shade+'" stroke="#302e3b" stroke-width="2.4"/></g></g></defs><use href="#shoe"/><use href="#shoe" transform="translate(489 0) scale(-1 1)"/></svg>';
+};
+const nhWardrobeArt = {
+  "denim-pants":nhWardrobePants("#527793","#779eb6","#2b455f","#223447","denim"),
+  "olive-cargos":nhWardrobePants("#758057","#a0a679","#4a583d","#283523","cargo"),
+  "navy-track-pants":nhWardrobePants("#314666","#667c9e","#1d2943","#161e32","track"),
+  "ocean-runners":nhWardrobeShoes("#edfafa","#267993","#70dbdc","#f3fafc","runner"),
+  "cherry-canvas":nhWardrobeShoes("#d84c64","#8d2848","#f3baba","#fff4dd","canvas"),
+  "sand-skate-shoes":nhWardrobeShoes("#e8cc9f","#a27e52","#604336","#fff7e7","strap")
+};
+
+const nhWardrobeExpansion = {"tailored-slate-chinos": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#626f83\"/><stop offset=\".24\" stop-color=\"#8c9cae\"/><stop offset=\".37\" stop-color=\"#b9c4ca\"/><stop offset=\".57\" stop-color=\"#626f83\"/><stop offset=\".78\" stop-color=\"#8c9cae\"/><stop offset=\".9\" stop-color=\"#b9c4ca\"/><stop offset=\"1\" stop-color=\"#626f83\"/></linearGradient><clipPath id=\"fit\"><path d=\"M91 40Q180 49 275 39L283 66Q306 100 311 143L329 290 356 461Q360 476 337 485L331 493H242L237 480Q224 478 221 456L202 330 184 171 165 331 147 456Q140 480 131 482L127 494H37L30 484Q12 479 11 467L37 304 56 145Q63 101 84 67Z\"/></clipPath></defs><path d=\"M91 40Q180 49 275 39L283 66Q306 100 311 143L329 290 356 461Q360 476 337 485L331 493H242L237 480Q224 478 221 456L202 330 184 171 165 331 147 456Q140 480 131 482L127 494H37L30 484Q12 479 11 467L37 304 56 145Q63 101 84 67Z\" fill=\"url(#fabric)\" stroke=\"#4f5a6d\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#b9c4ca\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#4f5a6d\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M91 84L54 135M118 177L104 430\" fill=\"none\" stroke=\"#d9e2e1\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 7\" opacity=\".8\"/><path d=\"M72 130Q92 145 113 132\" fill=\"none\" stroke=\"#59677a\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g transform=\"translate(367 0) scale(-1 1)\"><path d=\"M91 84L54 135M118 177L104 430\" fill=\"none\" stroke=\"#d9e2e1\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 7\" opacity=\".8\"/><path d=\"M72 130Q92 145 113 132\" fill=\"none\" stroke=\"#59677a\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#626f83\" stroke=\"#4f5a6d\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M93 53Q184 65 276 51\" fill=\"none\" stroke=\"#b9c4ca\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"108\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#8c9cae\" /><rect x=\"151\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#8c9cae\" /><rect x=\"211\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#8c9cae\" /><rect x=\"252\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#8c9cae\" /><circle cx=\"184\" cy=\"61\" r=\"6\" fill=\"#e5c68d\"/><path d=\"M20 470Q83 488 138 469M227 470Q280 487 346 468\" fill=\"none\" stroke=\"#4f5a6d\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g></svg>", "khaki-rollups": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#886d57\"/><stop offset=\".24\" stop-color=\"#b6976d\"/><stop offset=\".37\" stop-color=\"#e2c394\"/><stop offset=\".57\" stop-color=\"#886d57\"/><stop offset=\".78\" stop-color=\"#b6976d\"/><stop offset=\".9\" stop-color=\"#e2c394\"/><stop offset=\"1\" stop-color=\"#886d57\"/></linearGradient><clipPath id=\"fit\"><path d=\"M91 40Q180 49 275 39L283 66Q306 100 311 143L329 290 356 461Q360 476 337 485L331 493H242L237 480Q224 478 221 456L202 330 184 171 165 331 147 456Q140 480 131 482L127 494H37L30 484Q12 479 11 467L37 304 56 145Q63 101 84 67Z\"/></clipPath></defs><path d=\"M91 40Q180 49 275 39L283 66Q306 100 311 143L329 290 356 461Q360 476 337 485L331 493H242L237 480Q224 478 221 456L202 330 184 171 165 331 147 456Q140 480 131 482L127 494H37L30 484Q12 479 11 467L37 304 56 145Q63 101 84 67Z\" fill=\"url(#fabric)\" stroke=\"#695044\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#e2c394\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#695044\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M87 86Q78 119 63 137L29 358\" fill=\"none\" stroke=\"#e4ceaa\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 7\" opacity=\".8\"/><path d=\"M59 139l28 5m-31 7 24 4\" fill=\"none\" stroke=\"#705340\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"86\" cy=\"143\" r=\"3.5\" fill=\"#f3d492\"/><g transform=\"translate(367 0) scale(-1 1)\"><path d=\"M87 86Q78 119 63 137L29 358\" fill=\"none\" stroke=\"#e4ceaa\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 7\" opacity=\".8\"/><path d=\"M59 139l28 5m-31 7 24 4\" fill=\"none\" stroke=\"#705340\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"86\" cy=\"143\" r=\"3.5\" fill=\"#f3d492\"/></g><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#886d57\" stroke=\"#695044\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M93 53Q184 65 276 51\" fill=\"none\" stroke=\"#e2c394\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"108\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#b6976d\" /><rect x=\"151\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#b6976d\" /><rect x=\"211\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#b6976d\" /><rect x=\"252\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#b6976d\" /><circle cx=\"184\" cy=\"61\" r=\"6\" fill=\"#e5c68d\"/><path d=\"M29 460q46 11 115-1l-8 38H33Zm205 0q45 12 106 0l-5 38h-94Z\" fill=\"#e2c394\" stroke=\"#695044\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M54 473q38 7 72-1m124 0q37 8 75-1\" fill=\"none\" stroke=\"#b6976d\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g></svg>", "cranberry-plaid-trousers": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#663443\"/><stop offset=\".24\" stop-color=\"#953c51\"/><stop offset=\".37\" stop-color=\"#bf6473\"/><stop offset=\".57\" stop-color=\"#663443\"/><stop offset=\".78\" stop-color=\"#953c51\"/><stop offset=\".9\" stop-color=\"#bf6473\"/><stop offset=\"1\" stop-color=\"#663443\"/></linearGradient><pattern id=\"plaid\" width=\"56\" height=\"56\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(4)\"><path d=\"M0 9H56M9 0V56\" stroke=\"#df6764\" stroke-width=\"13\" opacity=\".52\"/><path d=\"M0 32H56M32 0V56\" stroke=\"#322c40\" stroke-width=\"12\" opacity=\".5\"/><path d=\"M0 18H56M18 0V56M0 45H56M45 0V56\" stroke=\"#f4c586\" stroke-width=\"2.6\"/></pattern><clipPath id=\"fit\"><path d=\"M91 40Q180 49 275 39L283 66Q306 100 311 143L329 290 356 461Q360 476 337 485L331 493H242L237 480Q224 478 221 456L202 330 184 171 165 331 147 456Q140 480 131 482L127 494H37L30 484Q12 479 11 467L37 304 56 145Q63 101 84 67Z\"/></clipPath></defs><path d=\"M91 40Q180 49 275 39L283 66Q306 100 311 143L329 290 356 461Q360 476 337 485L331 493H242L237 480Q224 478 221 456L202 330 184 171 165 331 147 456Q140 480 131 482L127 494H37L30 484Q12 479 11 467L37 304 56 145Q63 101 84 67Z\" fill=\"url(#fabric)\" stroke=\"#553041\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#bf6473\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#553041\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><rect x=\"0\" y=\"0\" width=\"367\" height=\"550\" rx=\"0\" fill=\"url(#plaid)\" /><path d=\"M111 167Q94 330 83 453\" fill=\"none\" stroke=\"#efd4c4\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".55\"/><g transform=\"translate(367 0) scale(-1 1)\"><path d=\"M111 167Q94 330 83 453\" fill=\"none\" stroke=\"#efd4c4\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".55\"/></g><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#663443\" stroke=\"#553041\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M93 53Q184 65 276 51\" fill=\"none\" stroke=\"#bf6473\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"108\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#953c51\" /><rect x=\"151\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#953c51\" /><rect x=\"211\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#953c51\" /><rect x=\"252\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#953c51\" /><circle cx=\"184\" cy=\"61\" r=\"6\" fill=\"#e5c68d\"/><path d=\"M20 470Q83 488 138 469M227 470Q280 487 346 468\" fill=\"none\" stroke=\"#553041\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g></svg>", "midnight-pinstripe-formals": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#252839\"/><stop offset=\".24\" stop-color=\"#3c435b\"/><stop offset=\".37\" stop-color=\"#555c79\"/><stop offset=\".57\" stop-color=\"#252839\"/><stop offset=\".78\" stop-color=\"#3c435b\"/><stop offset=\".9\" stop-color=\"#555c79\"/><stop offset=\"1\" stop-color=\"#252839\"/></linearGradient><pattern id=\"pin\" width=\"23\" height=\"550\" patternUnits=\"userSpaceOnUse\"><path d=\"M4 0v550\" stroke=\"#e0e4fc\" stroke-width=\"2.8\" opacity=\".56\"/></pattern><clipPath id=\"fit\"><path d=\"M91 40Q180 49 275 39L283 66Q306 100 311 143L329 290 356 461Q360 476 337 485L331 493H242L237 480Q224 478 221 456L202 330 184 171 165 331 147 456Q140 480 131 482L127 494H37L30 484Q12 479 11 467L37 304 56 145Q63 101 84 67Z\"/></clipPath></defs><path d=\"M91 40Q180 49 275 39L283 66Q306 100 311 143L329 290 356 461Q360 476 337 485L331 493H242L237 480Q224 478 221 456L202 330 184 171 165 331 147 456Q140 480 131 482L127 494H37L30 484Q12 479 11 467L37 304 56 145Q63 101 84 67Z\" fill=\"url(#fabric)\" stroke=\"#1b2030\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#555c79\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#1b2030\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><rect x=\"0\" y=\"0\" width=\"367\" height=\"550\" rx=\"0\" fill=\"url(#pin)\" /><path d=\"M118 164L105 449\" fill=\"none\" stroke=\"#151925\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M112 164L99 440\" fill=\"none\" stroke=\"#afb0d4\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g transform=\"translate(367 0) scale(-1 1)\"><path d=\"M118 164L105 449\" fill=\"none\" stroke=\"#151925\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M112 164L99 440\" fill=\"none\" stroke=\"#afb0d4\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#252839\" stroke=\"#1b2030\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M93 53Q184 65 276 51\" fill=\"none\" stroke=\"#555c79\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"108\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#3c435b\" /><rect x=\"151\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#3c435b\" /><rect x=\"211\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#3c435b\" /><rect x=\"252\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#3c435b\" /><circle cx=\"184\" cy=\"61\" r=\"6\" fill=\"#e5c68d\"/><path d=\"M20 470Q83 488 138 469M227 470Q280 487 346 468\" fill=\"none\" stroke=\"#1b2030\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g></svg>", "rust-wide-corduroys": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#854438\"/><stop offset=\".24\" stop-color=\"#ae654a\"/><stop offset=\".37\" stop-color=\"#d18b64\"/><stop offset=\".57\" stop-color=\"#854438\"/><stop offset=\".78\" stop-color=\"#ae654a\"/><stop offset=\".9\" stop-color=\"#d18b64\"/><stop offset=\"1\" stop-color=\"#854438\"/></linearGradient><pattern id=\"cord\" width=\"11\" height=\"550\" patternUnits=\"userSpaceOnUse\"><path d=\"M2 0v550\" stroke=\"#f4b585\" stroke-width=\"2.4\" opacity=\".42\"/></pattern><clipPath id=\"fit\"><path d=\"M91 40Q180 49 275 39L283 66Q306 100 314 147L331 273 363 465Q364 484 337 486L330 495H241L234 482Q205 478 205 450L194 286 184 174 173 286 163 450Q160 479 137 483L129 495H38L31 486Q4 480 4 466L34 283 53 150Q60 106 85 67Z\"/></clipPath></defs><path d=\"M91 40Q180 49 275 39L283 66Q306 100 314 147L331 273 363 465Q364 484 337 486L330 495H241L234 482Q205 478 205 450L194 286 184 174 173 286 163 450Q160 479 137 483L129 495H38L31 486Q4 480 4 466L34 283 53 150Q60 106 85 67Z\" fill=\"url(#fabric)\" stroke=\"#5b3b34\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#d18b64\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#5b3b34\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><rect x=\"0\" y=\"0\" width=\"367\" height=\"550\" rx=\"0\" fill=\"url(#cord)\" /><path d=\"M55 142l30 5-10 29-24-5Z\" fill=\"#bb7955\" stroke=\"#703d34\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"73\" cy=\"153\" r=\"4\" fill=\"#f1c289\"/><g transform=\"translate(367 0) scale(-1 1)\"><path d=\"M55 142l30 5-10 29-24-5Z\" fill=\"#bb7955\" stroke=\"#703d34\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"73\" cy=\"153\" r=\"4\" fill=\"#f1c289\"/></g><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#854438\" stroke=\"#5b3b34\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M93 53Q184 65 276 51\" fill=\"none\" stroke=\"#d18b64\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"108\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#ae654a\" /><rect x=\"151\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#ae654a\" /><rect x=\"211\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#ae654a\" /><rect x=\"252\" y=\"45\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#ae654a\" /><circle cx=\"184\" cy=\"61\" r=\"6\" fill=\"#e5c68d\"/><path d=\"M29 460q46 11 115-1l-8 38H33Zm205 0q45 12 106 0l-5 38h-94Z\" fill=\"#d18b64\" stroke=\"#5b3b34\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M54 473q38 7 72-1m124 0q37 8 75-1\" fill=\"none\" stroke=\"#ae654a\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g></svg>", "storm-panel-tech-pants": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#333e4c\"/><stop offset=\".24\" stop-color=\"#4e5663\"/><stop offset=\".37\" stop-color=\"#6a798c\"/><stop offset=\".57\" stop-color=\"#333e4c\"/><stop offset=\".78\" stop-color=\"#4e5663\"/><stop offset=\".9\" stop-color=\"#6a798c\"/><stop offset=\"1\" stop-color=\"#333e4c\"/></linearGradient><clipPath id=\"fit\"><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\"/></clipPath></defs><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\" fill=\"url(#fabric)\" stroke=\"#222a36\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#6a798c\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#222a36\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M45 170Q80 152 109 159L132 246Q93 273 29 247Z\" fill=\"#394354\" stroke=\"#222a36\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M37 298l74-18 31 51-44 45-68-18Z\" fill=\"#616e7d\" stroke=\"#313b48\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M53 182l68 23m-80 40 81-34M49 316l56-15\" fill=\"none\" stroke=\"#e8b351\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"76\" y=\"197\" width=\"13\" height=\"7\" rx=\"2\" fill=\"#f7e0a2\" /><g transform=\"translate(367 0) scale(-1 1)\"><path d=\"M45 170Q80 152 109 159L132 246Q93 273 29 247Z\" fill=\"#394354\" stroke=\"#222a36\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M37 298l74-18 31 51-44 45-68-18Z\" fill=\"#616e7d\" stroke=\"#313b48\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M53 182l68 23m-80 40 81-34M49 316l56-15\" fill=\"none\" stroke=\"#e8b351\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"76\" y=\"197\" width=\"13\" height=\"7\" rx=\"2\" fill=\"#f7e0a2\" /></g><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#333e4c\" stroke=\"#222a36\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"157\" y=\"48\" width=\"53\" height=\"24\" rx=\"5\" fill=\"#222a36\" /><rect x=\"163\" y=\"53\" width=\"41\" height=\"14\" rx=\"3\" fill=\"#4b5665\" /><rect x=\"174\" y=\"56\" width=\"19\" height=\"7\" rx=\"1\" fill=\"#ced4d9\" /><path d=\"M30 469Q87 481 139 465L133 498H36ZM236 466Q280 480 337 469L330 498h-87Z\" fill=\"#333e4c\" stroke=\"#222a36\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M51 481v14m13-13v14m13-13v14m13-13v14m13-15v14m13-16v14m139-14v14m13-12v14m13-13v14m13-13v14m13-15v14m13-15v14\" fill=\"none\" stroke=\"#6a798c\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".56\"/></g></svg>", "sandstone-hiking-pants": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#796448\"/><stop offset=\".24\" stop-color=\"#a68d64\"/><stop offset=\".37\" stop-color=\"#c9ad7a\"/><stop offset=\".57\" stop-color=\"#796448\"/><stop offset=\".78\" stop-color=\"#a68d64\"/><stop offset=\".9\" stop-color=\"#c9ad7a\"/><stop offset=\"1\" stop-color=\"#796448\"/></linearGradient><clipPath id=\"fit\"><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\"/></clipPath></defs><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\" fill=\"url(#fabric)\" stroke=\"#5a4b3d\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#c9ad7a\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#5a4b3d\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M27 263Q75 239 129 267L138 331Q93 366 35 346Z\" fill=\"#806b47\" stroke=\"#5e4b3b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M32 201l63-13 10 31-79 14Z\" fill=\"#c9a878\" stroke=\"#64553d\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M39 278Q85 258 123 278M45 333q46 8 80-15\" fill=\"none\" stroke=\"#e6c890\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 7\" opacity=\".8\"/><circle cx=\"67\" cy=\"207\" r=\"5\" fill=\"#715840\"/><g transform=\"translate(367 0) scale(-1 1)\"><path d=\"M27 263Q75 239 129 267L138 331Q93 366 35 346Z\" fill=\"#806b47\" stroke=\"#5e4b3b\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M32 201l63-13 10 31-79 14Z\" fill=\"#c9a878\" stroke=\"#64553d\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M39 278Q85 258 123 278M45 333q46 8 80-15\" fill=\"none\" stroke=\"#e6c890\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 7\" opacity=\".8\"/><circle cx=\"67\" cy=\"207\" r=\"5\" fill=\"#715840\"/></g><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#796448\" stroke=\"#5a4b3d\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"157\" y=\"48\" width=\"53\" height=\"24\" rx=\"5\" fill=\"#5a4b3d\" /><rect x=\"163\" y=\"53\" width=\"41\" height=\"14\" rx=\"3\" fill=\"#4b5665\" /><rect x=\"174\" y=\"56\" width=\"19\" height=\"7\" rx=\"1\" fill=\"#ced4d9\" /><path d=\"M29 460q46 11 115-1l-8 38H33Zm205 0q45 12 106 0l-5 38h-94Z\" fill=\"#c9ad7a\" stroke=\"#5a4b3d\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M54 473q38 7 72-1m124 0q37 8 75-1\" fill=\"none\" stroke=\"#a68d64\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g></svg>", "festival-patchwork-joggers": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#4b3d63\"/><stop offset=\".24\" stop-color=\"#766486\"/><stop offset=\".37\" stop-color=\"#9b80ae\"/><stop offset=\".57\" stop-color=\"#4b3d63\"/><stop offset=\".78\" stop-color=\"#766486\"/><stop offset=\".9\" stop-color=\"#9b80ae\"/><stop offset=\"1\" stop-color=\"#4b3d63\"/></linearGradient><clipPath id=\"fit\"><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\"/></clipPath></defs><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\" fill=\"url(#fabric)\" stroke=\"#3b3355\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#9b80ae\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#3b3355\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M48 151L134 130l19 98-49 36-73-29Z\" fill=\"#d88b61\" stroke=\"#5c4264\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M203 244l143-30 15 95-75 48-65-24Z\" fill=\"#5ea7a1\" stroke=\"#445e74\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M32 294l80-25 27 77-97 32Z\" fill=\"#7094d8\" stroke=\"#575475\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M237 367l103-30 14 93-92 29Z\" fill=\"#d89a5d\" stroke=\"#644b65\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M53 157l76-16 15 83-41 28-65-22m199 119 106-32M44 341l73-23\" fill=\"none\" stroke=\"#f5dfad\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"6 7\" opacity=\".8\"/><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#4b3d63\" stroke=\"#3b3355\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M180 67Q174 96 165 123M186 67Q198 94 205 114\" fill=\"none\" stroke=\"#9b80ae\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"183\" cy=\"67\" r=\"6\" fill=\"#9b80ae\"/><path d=\"M30 469Q87 481 139 465L133 498H36ZM236 466Q280 480 337 469L330 498h-87Z\" fill=\"#4b3d63\" stroke=\"#3b3355\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M51 481v14m13-13v14m13-13v14m13-13v14m13-15v14m13-16v14m139-14v14m13-12v14m13-13v14m13-13v14m13-15v14m13-15v14\" fill=\"none\" stroke=\"#9b80ae\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".56\"/></g></svg>", "moondust-space-joggers": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#413e68\"/><stop offset=\".24\" stop-color=\"#5d658f\"/><stop offset=\".37\" stop-color=\"#7886b1\"/><stop offset=\".57\" stop-color=\"#413e68\"/><stop offset=\".78\" stop-color=\"#5d658f\"/><stop offset=\".9\" stop-color=\"#7886b1\"/><stop offset=\"1\" stop-color=\"#413e68\"/></linearGradient><clipPath id=\"fit\"><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\"/></clipPath></defs><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\" fill=\"url(#fabric)\" stroke=\"#312b54\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#7886b1\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#312b54\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M29 308l110-33 25 80-113 41Z\" fill=\"#48436e\" stroke=\"#3c3964\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M46 373l110-34\" fill=\"none\" stroke=\"#a19be1\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g transform=\"translate(367 0) scale(-1 1)\"><path d=\"M29 308l110-33 25 80-113 41Z\" fill=\"#48436e\" stroke=\"#3c3964\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M46 373l110-34\" fill=\"none\" stroke=\"#a19be1\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g><g transform=\"translate(75 172) scale(1.07)\"><path d=\"M0-14l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z\" fill=\"#ffe294\" stroke=\"none\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g><g transform=\"translate(113 213) scale(0.58)\"><path d=\"M0-14l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z\" fill=\"#ace4f0\" stroke=\"none\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g><g transform=\"translate(278 226) scale(1)\"><path d=\"M0-14l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z\" fill=\"#e4dbfa\" stroke=\"none\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g><g transform=\"translate(308 185) scale(0.57)\"><path d=\"M0-14l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z\" fill=\"#ffbdda\" stroke=\"none\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /></g><path d=\"M245 143a21 21 0 1 0 20 32Q244 172 245 143Z\" fill=\"#fff0bb\" stroke=\"none\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#413e68\" stroke=\"#312b54\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M180 67Q174 96 165 123M186 67Q198 94 205 114\" fill=\"none\" stroke=\"#7886b1\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"183\" cy=\"67\" r=\"6\" fill=\"#7886b1\"/><path d=\"M30 469Q87 481 139 465L133 498H36ZM236 466Q280 480 337 469L330 498h-87Z\" fill=\"#413e68\" stroke=\"#312b54\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M51 481v14m13-13v14m13-13v14m13-13v14m13-15v14m13-16v14m139-14v14m13-12v14m13-13v14m13-13v14m13-15v14m13-15v14\" fill=\"none\" stroke=\"#7886b1\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".56\"/></g></svg>", "peach-racing-joggers": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 367 550\"><defs><linearGradient id=\"fabric\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".2\"><stop stop-color=\"#a54d57\"/><stop offset=\".24\" stop-color=\"#d66b64\"/><stop offset=\".37\" stop-color=\"#f29b87\"/><stop offset=\".57\" stop-color=\"#a54d57\"/><stop offset=\".78\" stop-color=\"#d66b64\"/><stop offset=\".9\" stop-color=\"#f29b87\"/><stop offset=\"1\" stop-color=\"#a54d57\"/></linearGradient><clipPath id=\"fit\"><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\"/></clipPath></defs><path d=\"M93 39Q98 33 110 38Q185 47 270 37Q276 36 279 46L282 66Q301 99 309 130L314 175Q331 198 338 222L351 277Q359 295 334 306Q341 326 350 339Q355 346 345 362Q340 370 354 389Q365 400 354 414L345 428Q356 448 346 459L330 473L328 486Q310 494 254 496Q246 496 244 488L241 478Q221 473 205 459Q194 450 206 425L196 412Q186 401 195 384L206 360Q196 344 199 331L192 309Q182 282 190 245L185 170L176 250Q184 275 174 304L168 322Q178 334 167 353L168 369Q185 388 174 404L160 426Q174 444 166 456Q154 470 132 476L126 489Q124 498 115 496L53 491Q42 489 41 480L38 470Q17 456 25 440L33 425Q10 412 16 395L31 369Q15 348 19 334L34 307Q11 299 15 281L27 239Q22 229 32 210L49 177L55 134Q61 103 87 66Z\" fill=\"url(#fabric)\" stroke=\"#723944\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><g clip-path=\"url(#fit)\"><path d=\"M39 211Q86 254 133 204M231 204Q287 255 327 211M38 342Q78 364 126 322M240 324Q279 366 329 343M42 428Q80 449 145 417M220 417Q277 448 330 428\" fill=\"none\" stroke=\"#f29b87\" stroke-width=\"13\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".32\"/><path d=\"M184 80v73q0 13-10 18M92 86Q79 115 57 133M275 86Q290 116 308 132\" fill=\"none\" stroke=\"#723944\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".75\"/><path d=\"M44 181L98 196l-11 214-54 27-18-58Z\" fill=\"#f0b78c\" stroke=\"#955058\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M47 186l44 14-10 204-44 20\" fill=\"none\" stroke=\"#fcedd5\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"96\" y=\"204\" width=\"38\" height=\"30\" rx=\"4\" fill=\"#fbebd4\" /><rect x=\"100\" y=\"210\" width=\"8\" height=\"8\" rx=\"0\" fill=\"#93495c\" /><rect x=\"108\" y=\"218\" width=\"8\" height=\"8\" rx=\"0\" fill=\"#93495c\" /><rect x=\"116\" y=\"210\" width=\"8\" height=\"8\" rx=\"0\" fill=\"#93495c\" /><rect x=\"124\" y=\"218\" width=\"8\" height=\"8\" rx=\"0\" fill=\"#93495c\" /><g transform=\"translate(367 0) scale(-1 1)\"><path d=\"M44 181L98 196l-11 214-54 27-18-58Z\" fill=\"#f0b78c\" stroke=\"#955058\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M47 186l44 14-10 204-44 20\" fill=\"none\" stroke=\"#fcedd5\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"96\" y=\"204\" width=\"38\" height=\"30\" rx=\"4\" fill=\"#fbebd4\" /><rect x=\"100\" y=\"210\" width=\"8\" height=\"8\" rx=\"0\" fill=\"#93495c\" /><rect x=\"108\" y=\"218\" width=\"8\" height=\"8\" rx=\"0\" fill=\"#93495c\" /><rect x=\"116\" y=\"210\" width=\"8\" height=\"8\" rx=\"0\" fill=\"#93495c\" /><rect x=\"124\" y=\"218\" width=\"8\" height=\"8\" rx=\"0\" fill=\"#93495c\" /></g><path d=\"M84 39Q182 54 282 37L287 72Q183 88 81 71Z\" fill=\"#a54d57\" stroke=\"#723944\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M180 67Q174 96 165 123M186 67Q198 94 205 114\" fill=\"none\" stroke=\"#f29b87\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"183\" cy=\"67\" r=\"6\" fill=\"#f29b87\"/><path d=\"M30 469Q87 481 139 465L133 498H36ZM236 466Q280 480 337 469L330 498h-87Z\" fill=\"#a54d57\" stroke=\"#723944\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M51 481v14m13-13v14m13-13v14m13-13v14m13-15v14m13-16v14m139-14v14m13-12v14m13-13v14m13-13v14m13-15v14m13-15v14\" fill=\"none\" stroke=\"#f29b87\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" opacity=\".56\"/></g></svg>", "varsity-high-tops": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#3767a8\"/><stop offset=\"1\" stop-color=\"#1d365d\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#172744\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><path d=\"M88 46Q126 34 160 46L180 68 162 95 83 76Z\" fill=\"#a53249\" stroke=\"#1d2d48\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M135 76Q159 85 196 63L198 104Q178 139 132 142Z\" fill=\"#c03f55\" stroke=\"#29344e\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g transform=\"translate(162 108) scale(1.09)\"><path d=\"M0 -13 4 -5 13 -4 7 2 9 11 0 6 -9 11 -7 2 -13 -4 -4 -5Z\" fill=\"#fbe5a4\" stroke=\"#784f57\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><path d=\"M32 150Q59 123 99 129L121 151Q76 168 32 157Z\" fill=\"#fff9ec\" stroke=\"#334363\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 67 131 77 83 84 126 96 76 103 116 116 68 122\" fill=\"none\" stroke=\"#23334e\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 67 131 77 83 84 126 96 76 103 116 116 68 122\" fill=\"none\" stroke=\"#fffbec\" stroke-width=\"4.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#f2ede2\" stroke=\"#172744\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#293f62\" stroke=\"#172744\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "canyon-hiking-boots": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#bc8557\"/><stop offset=\"1\" stop-color=\"#634132\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#3a2b2d\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><path d=\"M82 48Q142 29 190 47L194 68Q151 62 84 75Z\" fill=\"#363633\" stroke=\"#292b2c\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M130 64Q171 61 194 73L198 110 179 125 144 120Q154 92 130 64Z\" fill=\"#997658\" stroke=\"#52352d\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 152Q48 124 77 119Q104 118 121 135L134 150Q72 171 35 154Z\" fill=\"#61423b\" stroke=\"#49312f\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M42 144Q69 130 102 137M143 84Q167 78 186 78\" fill=\"none\" stroke=\"#bb9a6a\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"3 5\"/><circle cx=\"99\" cy=\"75\" r=\"3.7\" fill=\"#f2d289\"/><circle cx=\"89\" cy=\"87\" r=\"3.7\" fill=\"#f2d289\"/><circle cx=\"81\" cy=\"98\" r=\"3.7\" fill=\"#f2d289\"/><circle cx=\"72\" cy=\"111\" r=\"3.7\" fill=\"#f2d289\"/><circle cx=\"137\" cy=\"81\" r=\"3.7\" fill=\"#f2d289\"/><circle cx=\"128\" cy=\"94\" r=\"3.7\" fill=\"#f2d289\"/><circle cx=\"120\" cy=\"106\" r=\"3.7\" fill=\"#f2d289\"/><circle cx=\"111\" cy=\"120\" r=\"3.7\" fill=\"#f2d289\"/><path d=\"M99 75 137 81 89 87 128 94 81 98 120 106 72 111 111 120\" fill=\"none\" stroke=\"#573526\" stroke-width=\"5.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M99 75 137 81 89 87 128 94 81 98 120 106 72 111 111 120\" fill=\"none\" stroke=\"#edc68c\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#b7976d\" stroke=\"#3a2b2d\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#44332f\" stroke=\"#3a2b2d\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 178l3 8m12-4l3 8m16-6l3 8m17-9l3 8m16-12l4 8m14-11l4 8m12-15l4 8m13-12l4 8\" fill=\"none\" stroke=\"#b68c62\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "sunny-rain-boots": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#ffdf64\"/><stop offset=\"1\" stop-color=\"#d79b32\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#594235\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><path d=\"M83 49Q132 32 187 49L193 66Q133 49 82 71Z\" fill=\"#624c79\" stroke=\"#4a3858\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M85 71Q128 60 191 68L198 88Q142 72 77 94Z\" fill=\"#fff0ab\"/><path d=\"M152 104Q152 94 166 82Q183 100 180 109Q175 122 163 119Q152 117 152 104Z\" fill=\"#886cac\" stroke=\"#5d4878\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M49 144Q83 130 116 136M68 151Q87 147 102 148\" fill=\"none\" stroke=\"#fff1b6\" stroke-width=\"4.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M107 92Q116 113 138 128L143 140\" fill=\"none\" stroke=\"#c38329\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#f8cb64\" stroke=\"#594235\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#543e60\" stroke=\"#594235\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "midnight-mary-janes": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#4f476e\"/><stop offset=\"1\" stop-color=\"#212035\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#252239\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><path d=\"M85 51Q136 33 181 50L178 83Q162 106 150 117Q123 110 106 119L75 102Z\" fill=\"#ede3dc\" stroke=\"#4b405d\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M96 55l-4 26m12-28l-5 28m12-29l-4 29m12-30l-3 23m11-24l-3 26m11-27l-2 23m11-22l-1 19\" fill=\"none\" stroke=\"#c7b9c3\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M36 153Q64 112 109 111Q130 112 141 132L127 149Q85 168 36 154Z\" fill=\"#25233b\" stroke=\"#28223a\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M73 90Q124 70 175 71L179 89Q121 84 76 106Z\" fill=\"#362b50\" stroke=\"#201d31\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"133\" y=\"70\" width=\"23\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#efbd69\" stroke-width=\"4\"/><path d=\"M143 80h13M49 148Q72 136 93 139\" fill=\"none\" stroke=\"#dfb176\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#ede0c8\" stroke=\"#252239\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#2d293d\" stroke=\"#252239\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "checker-skate-slip-ons": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#e2d3b1\"/><stop offset=\"1\" stop-color=\"#625870\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#2c293c\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><defs><clipPath id=\"vamp\"><path d=\"M34 154Q61 114 95 110Q134 110 150 136L124 156Q78 174 34 154Z\"/></clipPath></defs><path d=\"M87 51Q132 32 179 48L187 66Q148 79 96 72Z\" fill=\"#bf5b57\" stroke=\"#2b2940\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M130 76Q165 79 194 61L199 109 181 133 150 142Q143 102 130 76Z\" fill=\"#3e3e56\" stroke=\"#2b2940\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#vamp)\" transform=\"rotate(-7 90 140)\"><rect x=\"30\" y=\"110\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"30\" y=\"120\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"30\" y=\"130\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"30\" y=\"140\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"30\" y=\"150\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"30\" y=\"160\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"30\" y=\"170\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"40\" y=\"110\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"40\" y=\"120\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"40\" y=\"130\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"40\" y=\"140\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"40\" y=\"150\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"40\" y=\"160\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"40\" y=\"170\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"50\" y=\"110\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"50\" y=\"120\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"50\" y=\"130\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"50\" y=\"140\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"50\" y=\"150\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"50\" y=\"160\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"50\" y=\"170\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"60\" y=\"110\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"60\" y=\"120\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"60\" y=\"130\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"60\" y=\"140\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"60\" y=\"150\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"60\" y=\"160\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"60\" y=\"170\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"70\" y=\"110\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"70\" y=\"120\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"70\" y=\"130\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"70\" y=\"140\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"70\" y=\"150\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"70\" y=\"160\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"70\" y=\"170\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"80\" y=\"110\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"80\" y=\"120\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"80\" y=\"130\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"80\" y=\"140\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"80\" y=\"150\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"80\" y=\"160\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"80\" y=\"170\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"90\" y=\"110\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"90\" y=\"120\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"90\" y=\"130\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"90\" y=\"140\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"90\" y=\"150\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"90\" y=\"160\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"90\" y=\"170\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"100\" y=\"110\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"100\" y=\"120\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"100\" y=\"130\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"100\" y=\"140\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"100\" y=\"150\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"100\" y=\"160\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"100\" y=\"170\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"110\" y=\"110\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"110\" y=\"120\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"110\" y=\"130\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"110\" y=\"140\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"110\" y=\"150\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"110\" y=\"160\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"110\" y=\"170\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"120\" y=\"110\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"120\" y=\"120\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"120\" y=\"130\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"120\" y=\"140\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"120\" y=\"150\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"120\" y=\"160\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"120\" y=\"170\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"130\" y=\"110\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"130\" y=\"120\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"130\" y=\"130\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"130\" y=\"140\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"130\" y=\"150\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"130\" y=\"160\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"130\" y=\"170\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"140\" y=\"110\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"140\" y=\"120\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"140\" y=\"130\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"140\" y=\"140\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"140\" y=\"150\" width=\"10\" height=\"10\" fill=\"#2a283f\"/><rect x=\"140\" y=\"160\" width=\"10\" height=\"10\" fill=\"#fff2d8\"/><rect x=\"140\" y=\"170\" width=\"10\" height=\"10\" fill=\"#2a283f\"/></g><path d=\"M34 154Q61 114 95 110Q134 110 150 136L124 156Q78 174 34 154Z\" fill=\"none\" stroke=\"#302c40\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M83 95Q102 94 119 99L130 116 118 124Q101 109 76 109Z\" fill=\"#e8d6bf\" stroke=\"#3d3548\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M88 101 115 109m-32-4 30 11\" fill=\"none\" stroke=\"#b7a5a9\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#f9efde\" stroke=\"#2c293c\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#4c445c\" stroke=\"#2c293c\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "frost-puffer-boots": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#b5b4e6\"/><stop offset=\"1\" stop-color=\"#626489\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#3c3d5a\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><path d=\"M82 47Q116 32 147 37L176 43Q192 46 195 60L194 77Q180 81 174 75Q161 83 151 76Q132 82 121 73Q105 83 94 76Q81 79 82 67Z\" fill=\"#f8f3ee\" stroke=\"#6b6887\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M67 111Q96 100 116 106Q131 109 141 121L136 144Q80 163 42 151Z\" fill=\"#727da5\" stroke=\"#515b80\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M95 78Q143 94 192 77M85 93Q146 114 198 91M74 107Q129 132 196 105\" fill=\"none\" stroke=\"#555579\" stroke-width=\"3.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M95 77Q143 92 191 77M87 91Q145 111 196 90M76 104Q132 129 194 104\" fill=\"none\" stroke=\"#e4ddfe\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M118 69V105\" fill=\"none\" stroke=\"#d6d3f4\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M114 98h14v14h-14z\" fill=\"#f6e2fc\" stroke=\"#70648c\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#f1f3ff\" stroke=\"#3c3d5a\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#505877\" stroke=\"#3c3d5a\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "neon-dial-trainers": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#525275\"/><stop offset=\"1\" stop-color=\"#232638\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#222235\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><path d=\"M81 54 119 35 169 44 194 60 185 83 129 71 95 81Z\" fill=\"#7e75b5\" stroke=\"#302c55\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M39 151 71 123 98 113 132 122 153 109 192 89 201 97 194 119 153 144 105 157 49 161Z\" fill=\"#3e4968\" stroke=\"#262b44\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M45 151 85 137 112 138 140 128 178 106 191 104\" fill=\"none\" stroke=\"#5df6ce\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M146 85l35-14m-33 25 39-15\" fill=\"none\" stroke=\"#d18df9\" stroke-width=\"3.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 93 129 103 109 124M90 78 124 96 72 116\" fill=\"none\" stroke=\"#c8b6ff\" stroke-width=\"3.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"115\" cy=\"94\" r=\"12\" fill=\"#313752\" stroke=\"#7cf9d8\" stroke-width=\"3\"/><path d=\"M109 94h12m-6-6v12\" stroke=\"#d3fffa\" stroke-width=\"2.7\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#b7bdd5\" stroke=\"#222235\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#303757\" stroke=\"#222235\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 175l19 4m8 2 22-1m8-1 20-3m8-1 15-6m8-2 16-7\" fill=\"none\" stroke=\"#89fff0\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "lightning-race-shoes": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#f27847\"/><stop offset=\"1\" stop-color=\"#943650\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#4b2943\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><path d=\"M86 50Q130 32 169 48L184 61 158 85 83 74Z\" fill=\"#fff3cd\" stroke=\"#714754\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M135 74Q175 75 196 65L199 95 185 120 143 137Z\" fill=\"#ac3558\" stroke=\"#6a3153\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M129 123l21-22 19-4-13 14 31-11-22 23-30 14 5-13z\" fill=\"#ffe770\" stroke=\"#a0574e\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M48 145Q79 120 116 140M53 154Q88 134 117 147\" fill=\"none\" stroke=\"#ffba91\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 67 131 77 83 84 126 96 76 103 116 116 68 122\" fill=\"none\" stroke=\"#763951\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M90 67 131 77 83 84 126 96 76 103 116 116 68 122\" fill=\"none\" stroke=\"#fff2ce\" stroke-width=\"4.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#fbf2df\" stroke=\"#4b2943\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#d35e58\" stroke=\"#4b2943\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "blossom-ribbon-sneakers": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#e3a4bd\"/><stop offset=\"1\" stop-color=\"#935780\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#5f3b59\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><path d=\"M89 49Q145 34 182 49L194 69Q164 61 157 78L87 72Z\" fill=\"#faf0e9\" stroke=\"#7b5872\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 153Q56 126 87 126Q116 124 128 148Q80 171 35 153Z\" fill=\"#eec6cc\" stroke=\"#9b6589\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M147 131q22-12 36-43m-28 34q-10-12-18-13m22 10q9 1 18-3m-9-11q3-12-1-17\" fill=\"none\" stroke=\"#486a58\" stroke-width=\"2.3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g transform=\"translate(180 88) scale(0.74)\"><path d=\"M0 -8C5 -14 11 -7 8 -3C15 -3 16 4 9 6C9 14 2 15 -1 8C-7 15 -13 11 -10 5C-17 3 -15 -4 -8 -5C-10 -12 -4 -15 0 -8Z\" fill=\"#ffd6da\"/><circle r=\"3.7\" fill=\"#ec9d76\"/></g><g transform=\"translate(150 111) scale(0.66)\"><path d=\"M0 -8C5 -14 11 -7 8 -3C15 -3 16 4 9 6C9 14 2 15 -1 8C-7 15 -13 11 -10 5C-17 3 -15 -4 -8 -5C-10 -12 -4 -15 0 -8Z\" fill=\"#ecc4fa\"/><circle r=\"3.7\" fill=\"#cf8277\"/></g><g transform=\"translate(173 115) scale(0.63)\"><path d=\"M0 -8C5 -14 11 -7 8 -3C15 -3 16 4 9 6C9 14 2 15 -1 8C-7 15 -13 11 -10 5C-17 3 -15 -4 -8 -5C-10 -12 -4 -15 0 -8Z\" fill=\"#f8d8e9\"/><circle r=\"3.7\" fill=\"#e6a179\"/></g><path d=\"M68 103Q93 83 138 85L138 104Q103 99 77 117Z\" fill=\"#ab7198\" stroke=\"#6b4b67\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M111 93Q83 74 83 84Q81 99 111 93Q142 72 148 83Q150 97 113 94L140 114 117 111 106 103 86 115 98 96Z\" fill=\"#f8d3dc\" stroke=\"#764765\" stroke-width=\"2.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"111\" cy=\"94\" r=\"6.4\" fill=\"#ffd7e0\" stroke=\"#764765\" stroke-width=\"2\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#f9eeee\" stroke=\"#5f3b59\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#995777\" stroke=\"#5f3b59\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "zip-pit-boots": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 191.42\"><defs><linearGradient id=\"body\" x1=\".18\" y1=\".04\" x2=\".73\" y2=\"1\"><stop stop-color=\"#6f8394\"/><stop offset=\"1\" stop-color=\"#283e59\"/></linearGradient><clipPath id=\"shoe-cut\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\"/></clipPath><g id=\"pair\"><path d=\"M84 50Q87 44 101 45Q102 37 119 36L145 36Q158 37 162 44Q180 43 187 50Q194 57 194 68L195 81Q201 97 201 114L205 124L207 142Q207 150 199 158Q187 167 172 170L158 176Q133 188 80 189Q46 189 32 179Q24 173 27 165L31 155Q32 148 39 142Q46 126 65 113L70 101Q76 95 74 91Q66 88 71 82Q76 77 84 75Z\" fill=\"url(#body)\" stroke=\"#293344\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g clip-path=\"url(#shoe-cut)\"><path d=\"M84 51Q135 33 186 48L194 67 186 83 141 69 85 79Z\" fill=\"#77b99d\" stroke=\"#334d51\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M137 72Q173 68 195 66L198 111 183 130 143 137Z\" fill=\"#294760\" stroke=\"#2d394c\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M35 152Q49 127 71 117L103 114 122 129 131 152Q79 170 35 156Z\" fill=\"#314256\" stroke=\"#323847\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 67Q127 75 139 107L136 126\" fill=\"none\" stroke=\"#2a3446\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M84 67Q124 75 138 107L135 126\" fill=\"none\" stroke=\"#f9e8ae\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-dasharray=\"2 3\"/><path d=\"M107 75l10-1 8 8-6 7-10-5Z\" fill=\"#ffce75\" stroke=\"#67523e\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M152 112l15-17 18-2-15 18ZM150 123l9-10 18-2-9 10Z\" fill=\"#8bd6b5\" stroke=\"#405d62\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 153 Q64 178 124 158 Q173 144 198 123 L207 140 Q174 163 124 171 Q69 189 25 172Z\" fill=\"#e2e8db\" stroke=\"#293344\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 171 Q64 188 125 172 Q171 161 207 143 L207 153 Q183 171 166 174 Q118 194 82 194 Q41 195 25 181Z\" fill=\"#313945\" stroke=\"#293344\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g></g></defs><use href=\"#pair\"/><use href=\"#pair\" transform=\"translate(489 0) scale(-1 1)\"/></svg>", "amber-aviators": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 39\"><defs><linearGradient id=\"lens\" x2=\"0\" y2=\"1\"><stop stop-color=\"#56402f\" stop-opacity=\".87\"/><stop offset=\"1\" stop-color=\"#e4a24c\" stop-opacity=\".46\"/></linearGradient></defs><path d=\"M6 12 1.5 9m92.5 3 4.5-3M41 13Q50 9 59 13m-19 4q10-4 20 0\" fill=\"none\" stroke=\"#9c692d\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M6 10Q24 7 41 12L39 20Q36 31 24 31Q10 31 8 20ZM59 12Q76 7 94 10L92 20Q90 31 76 31Q64 31 61 20Z\" fill=\"url(#lens)\" stroke=\"#6e4829\" stroke-width=\"2.1\"/><path d=\"M12 13q8-2 15 0m37 0q8-2 15 0\" fill=\"none\" stroke=\"#fff7d9\" stroke-opacity=\".72\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>", "pearl-studs": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 14\"><defs><radialGradient id=\"pearl\" cx=\".34\" cy=\".31\"><stop stop-color=\"#ffffff\"/><stop offset=\".58\" stop-color=\"#f4e5ff\"/><stop offset=\"1\" stop-color=\"#9b83c0\"/></radialGradient></defs><g fill=\"#6d4e80\" opacity=\".37\"><ellipse cx=\"8\" cy=\"8\" rx=\"4.5\" ry=\"4.1\"/><ellipse cx=\"92\" cy=\"8\" rx=\"4.5\" ry=\"4.1\"/></g><g fill=\"url(#pearl)\" stroke=\"#775a91\" stroke-width=\".7\"><circle cx=\"8\" cy=\"7\" r=\"3.6\"/><circle cx=\"92\" cy=\"7\" r=\"3.6\"/></g><g fill=\"white\"><circle cx=\"7\" cy=\"5.8\" r=\"1.1\"/><circle cx=\"91\" cy=\"5.8\" r=\"1.1\"/></g></svg>", "midnight-headphones": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 105\"><defs><linearGradient id=\"shell\" x2=\"1\" y2=\"1\"><stop stop-color=\"#5b6bac\"/><stop offset=\"1\" stop-color=\"#202344\"/></linearGradient></defs><path d=\"M12 82V58C12 25 35 8 70 8s58 17 58 50v24\" fill=\"none\" stroke=\"#22243b\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M15 56C15 26 36 11 70 11s55 15 55 45\" fill=\"none\" stroke=\"#8290c7\" stroke-width=\"1.5\"/><path d=\"M10 71h5v15h-5zM125 71h5v15h-5z\" fill=\"#92c5e8\" stroke=\"#2c3456\" stroke-width=\"1.7\"/><g fill=\"url(#shell)\" stroke=\"#232644\" stroke-width=\"2\"><rect x=\"2\" y=\"76\" width=\"18\" height=\"25\" rx=\"7\"/><rect x=\"120\" y=\"76\" width=\"18\" height=\"25\" rx=\"7\"/></g><path d=\"M15 80v17M125 80v17\" stroke=\"#a0ddec\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><g fill=\"#ccedff\"><circle cx=\"8\" cy=\"88\" r=\"1.8\"/><circle cx=\"132\" cy=\"88\" r=\"1.8\"/></g></svg>", "rose-bow-tie": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 45\"><defs><linearGradient id=\"satin\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fa829d\"/><stop offset=\"1\" stop-color=\"#a63a62\"/></linearGradient></defs><path d=\"M46 18C29 7 13 3 7 7C2 11 3 33 9 36C16 40 31 32 46 26M54 18C71 7 87 3 93 7C98 11 97 33 91 36C84 40 69 32 54 26\" fill=\"url(#satin)\" stroke=\"#773450\" stroke-width=\"3.1\" stroke-linejoin=\"round\"/><path d=\"M17 13q14 1 27 7m39-7q-14 1-27 7m-35 9 21-5m37 5-21-5\" stroke=\"#ffb9c7\" stroke-width=\"2.1\" fill=\"none\" stroke-linecap=\"round\" opacity=\".82\"/><rect x=\"42\" y=\"15\" width=\"16\" height=\"15\" rx=\"4.5\" fill=\"url(#satin)\" stroke=\"#773450\" stroke-width=\"2.4\"/><path d=\"M46 18h7\" stroke=\"#ffd3dc\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>", "racing-headband": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 32\"><defs><linearGradient id=\"fabric\" x2=\"0\" y2=\"1\"><stop stop-color=\"#49bfc2\"/><stop offset=\"1\" stop-color=\"#127477\"/></linearGradient></defs><path d=\"M5 20Q42-3 95 9L97 20Q58 11 5 29Q2 27 5 20Z\" fill=\"url(#fabric)\" stroke=\"#175c61\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M8 22Q48 2 93 13m-85 8 6 1m75-10 4 4\" fill=\"none\" stroke=\"#bcffef\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"m66 6-9 13 7-.8-2.7 7L74 11l-8 .6 4-5.3Z\" fill=\"#fff1a2\" stroke=\"#516b4c\" stroke-width=\"1\" stroke-linejoin=\"round\"/></svg>", "rocket-lapel-pin": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M22 43q-4 10-13 12 1-8 8-14l4-2zm6 4q-2 9-9 14 0-7 4-13z\" fill=\"#f6a75a\" stroke=\"#a45952\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M19 38 9 38l5-12 14-5m0 22 2 11 11-8 1-15\" fill=\"#52b7bf\" stroke=\"#304c6b\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M18 39q10-26 37-31 1 25-25 38z\" fill=\"#ecf4f0\" stroke=\"#304c6b\" stroke-width=\"2.7\" stroke-linejoin=\"round\"/><path d=\"M40 14q7-4 15-6l-2 15q-7-1-13-9z\" fill=\"#f07780\" stroke=\"#304c6b\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><circle cx=\"37.2\" cy=\"26\" r=\"6.2\" fill=\"#70dff0\" stroke=\"#304c6b\" stroke-width=\"2.3\"/><path d=\"M34 25q.6-2 3-2.1\" stroke=\"white\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\"/></svg>"};
+const nhCustomShapes = {
+  "round-glasses":'<g fill="none" stroke="#332340" stroke-width="3.1" stroke-linecap="round"><ellipse cx="24" cy="21" rx="17" ry="15"/><ellipse cx="76" cy="21" rx="17" ry="15"/><path d="M41 21Q50 14 59 21M7 18L1.7 14M93 18L98.3 14"/></g>',
+  "square-glasses":'<g fill="none" stroke="#263750" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="9" width="34" height="23" rx="6"/><rect x="59" y="9" width="34" height="23" rx="6"/><path d="M41 19Q50 14 59 19M7 16L1.7 12M93 16L98.3 12"/></g>',
+  "star-hair-clip":'<g transform="rotate(-18 49 22)"><rect x="16" y="17" width="67" height="9" rx="4.5" fill="#eab5ff" stroke="#703a95" stroke-width="2.2"/><path d="m74 5 4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#ffe284" stroke="#8c562b" stroke-width="2.6" stroke-linejoin="round"/></g>',
+  "gold-earring":'<g fill="none" stroke-linecap="round"><path d="M53 7Q29 7 29 23Q29 37 50 37Q69 37 71 22" stroke="#8d5a28" stroke-width="8"/><path d="M53 7Q29 7 29 23Q29 37 50 37Q69 37 71 22" stroke="#ffd16e" stroke-width="4.8"/><circle cx="54" cy="7" r="4.5" fill="#ffedb4"/></g>',
+  freckles:'<g fill="#a35b43" opacity=".8"><circle cx="12" cy="18" r="2.6"/><circle cx="23" cy="22" r="2.3"/><circle cx="33" cy="14" r="2"/><circle cx="88" cy="18" r="2.6"/><circle cx="77" cy="22" r="2.3"/><circle cx="67" cy="14" r="2"/></g>',
+  blush:'<g fill="#ef7d99" opacity=".56"><ellipse cx="23" cy="20" rx="16" ry="6"/><ellipse cx="77" cy="20" rx="16" ry="6"/></g>'
+};
+const NH_WARDROBE_OWNED_KEY="nhOwnedWardrobe_v1";
+const nhOwnershipKey = kind => kind==="hair"?NH_HAIR_OWNED_KEY:kind==="eyes"?NH_EYES_OWNED_KEY:NH_WARDROBE_OWNED_KEY;
+function nhOwnedParts(kind){
+  try{
+    const raw=localStorage.getItem(nhOwnershipKey(kind));
+    if(raw!==null){
+      const list=JSON.parse(raw);
+      return Array.isArray(list)?list.filter(x=>typeof x==="string"):[];
+    }
+  }catch(_){return []}
+  return kind==="hair"?nhOwnedHairs:kind==="eyes"?nhOwnedEyes:[];
+}
+const nhCustomOwned = (kind,part)=>!part.price||nhOwnedParts(kind).includes(part.id);
+function nhRefreshWardrobeWallet(){
+  for(const id of ["avatarCoinValue","nhCustomCoinValue","nhShopCoinValue"]){
+    const label=$(id);
+    if(label)label.textContent=adventureCoins;
+  }
+}
+function nhWardrobeBalance(){
+  const saved=localStorage.getItem("adventureCoins");
+  const balance=saved===null?adventureCoins:Number(saved);
+  return Number.isSafeInteger(balance)&&balance>=0?balance:0;
+}
+async function nhPurchaseWardrobePart(kind,part){
+  if(nhCustomOwned(kind,part))return "owned";
+  if(nhWardrobeBalance()<part.price){nhCustomMessage("You need "+part.price+" coins to buy "+part.name+".");return null}
+  if(!confirm("Buy "+part.name+" for "+part.price+" coins?"))return null;
+  const apply=()=>{
+    const list=nhOwnedParts(kind);
+    const balance=nhWardrobeBalance();
+    if(list.includes(part.id)){
+      adventureCoins=balance;nhRefreshWardrobeWallet();return "owned";
+    }
+    if(balance<part.price){
+      adventureCoins=balance;nhRefreshWardrobeWallet();
+      nhCustomMessage("You need "+part.price+" coins to buy "+part.name+".");return null;
+    }
+    const key=nhOwnershipKey(kind);
+    const next=[...list,part.id];
+    const old=localStorage.getItem("adventureCoins");
+    localStorage.setItem("adventureCoins",String(balance-part.price));
+    try{localStorage.setItem(key,JSON.stringify(next))}
+    catch(err){
+      if(old===null)localStorage.removeItem("adventureCoins");
+      else localStorage.setItem("adventureCoins",old);
+      throw err;
+    }
+    if(kind==="hair")nhOwnedHairs=next;
+    if(kind==="eyes")nhOwnedEyes=next;
+    adventureCoins=balance-part.price;
+    nhRefreshWardrobeWallet();
+    return "purchased";
+  };
+  try{
+    return navigator.locks?.request?await navigator.locks.request("nh-custom-wardrobe-wallet-v1",apply):apply();
+  }catch(_){
+    nhCustomMessage("The purchase could not be saved. Please try again.");
+    return null;
+  }
+}
+function nhNormalizeCustomLook(x={}){
+  return Object.fromEntries(Object.entries(NH_CUSTOM_DEFAULT).map(([kind,id])=>{
+    const part=NH_CUSTOM_PARTS[kind].find(p=>p.id===x?.[kind]);
+    return [kind,part&&nhCustomOwned(kind,part)?part.id:id];
+  }));
+}
+let nhSavedCustomLook=null;
+try{
+  const raw=localStorage.getItem(NH_CUSTOM_LOOK_KEY);
+  if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))nhSavedCustomLook=nhNormalizeCustomLook(parsed)}
+}catch(_){/* legacy or malformed look: retain all other settings */}
+let nhCustomIsEquipped=!!nhSavedCustomLook&&localStorage.getItem(NH_CUSTOM_ACTIVE_KEY)==="1";
+let nhCustomDraft=null;
+let nhCustomSection="hair";
+function nhCustomSource(id){
+  if(Object.hasOwn(nhWardrobeExpansion,id))return "data:image/svg+xml,"+encodeURIComponent(nhWardrobeExpansion[id]);
+  if(nhWardrobeArt[id])return "data:image/svg+xml,"+encodeURIComponent(nhWardrobeArt[id]);
+  if(nhCustomShapes[id])return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 44">'+nhCustomShapes[id]+'</svg>');
+  return id+".png";
+}
+function nhMakeCustomLayer(id,kind){
+  const img=document.createElement("img");
+  img.className="nh-look-layer nh-look-"+kind;
+  img.dataset.part=id;
+  img.alt="";
+  img.draggable=false;
+  img.src=kind==="base"?NH_CUSTOM_BASE_FILE:nhCustomSource(id);
+  return img;
+}
+function nhDrawCustomLook(target,look){
+  if(!target)return;
+  const order=["pants","clothes","shoes","hair","eyes","mouth","face","accessories"];
+  const wanted=[["base","base"],...order.filter(k=>look[k]!=="none").map(k=>[k,look[k]])];
+  const old=new Map(Array.from(target.children).map(el=>[el.classList[1],el]));
+  target.replaceChildren(...wanted.map(([kind,id])=>{
+    const el=old.get("nh-look-"+kind);
+    return el?.dataset.part===id?el:nhMakeCustomLayer(id,kind);
+  }));
+}
+function nhDeactivateCustomAvatar(){
+  if(!nhCustomIsEquipped)return;
+  nhCustomIsEquipped=false;
+  localStorage.removeItem(NH_CUSTOM_ACTIVE_KEY);
+}
+function nhEquipSavedCustomAvatar(){
+  if(!nhSavedCustomLook)return;
+  localStorage.setItem(NH_CUSTOM_ACTIVE_KEY,"1");
+  nhCustomIsEquipped=true;
+  renderHomeAvatar();
+}
+function nhCustomSetMode(active){
+  $("nhAvatarModal").classList.toggle("nh-is-custom",active);
+  $("nhCharacterGrid").classList.toggle("hidden",active);
+  $("nhCustomAvatarEditor").classList.toggle("hidden",!active);
+  document.querySelectorAll(".nh-avatar-tab").forEach(b=>{
+    const current=b.dataset.tab===(active?nhCustomSection:"character");
+    b.classList.toggle("active",current);
+    b.setAttribute("aria-pressed",String(current));
+  });
+}
+function nhCustomMessage(s){
+  $("nhCustomStatus").textContent=s;
+}
+function nhOpenCustomAvatar(){
+  nhCustomDraft=nhNormalizeCustomLook(nhSavedCustomLook||{hair:nhEquippedHair,eyes:nhEquippedEyes});
+  nhCustomSection="hair";
+  nhCustomSetMode(true);
+  adventureCoins=nhWardrobeBalance();
+  nhRefreshWardrobeWallet();
+  nhDrawCustomLook($("nhCustomStage"),nhCustomDraft);
+  nhRenderCustomOptions();
+  nhCustomMessage("Changes are previewed until you save.");
+}
+function nhRenderCustomOptions(){
+  const grid=$("nhCustomOptionGrid");
+  const kind=nhCustomSection;
+  const fragment=document.createDocumentFragment();
+  for(const part of NH_CUSTOM_PARTS[kind]){
+    const owned=nhCustomOwned(kind,part), selected=nhCustomDraft[kind]===part.id;
+    const card=document.createElement("button");
+    card.type="button";
+    card.className="nh-look-option";
+    card.dataset.part=part.id;
+    card.setAttribute("aria-pressed",String(selected));
+    if(part.id==="none"){
+      const empty=document.createElement("span");empty.className="nh-look-none";empty.textContent="×";card.append(empty);
+    }else{
+      const img=document.createElement("img");img.src=nhCustomSource(part.id);img.alt="";img.loading="lazy";card.append(img);
+    }
+    const label=document.createElement("strong");label.textContent=part.name;card.append(label);
+    const status=document.createElement("small");
+    status.textContent=selected?"✓ Selected":part.price?(owned?"✓ Owned":"🪙 "+part.price):"Free";
+    card.append(status);
+    card.onclick=async()=>{
+      if(!nhCustomDraft)return;
+      const draft=nhCustomDraft;
+      card.disabled=true;
+      let result;
+      try{result=await nhPurchaseWardrobePart(kind,part)}
+      finally{card.disabled=false}
+      if(!result||nhCustomDraft!==draft)return;
+      if(result==="purchased")nhCustomMessage(part.name+" purchased and selected.");
+      else nhCustomMessage(part.name+" selected.");
+      nhCustomDraft[kind]=part.id;
+      nhDrawCustomLook($("nhCustomStage"),nhCustomDraft);
+      nhRenderCustomOptions();
+      Array.from(grid.children).find(b=>b.dataset.part===part.id)?.focus({preventScroll:true});
+    };
+    fragment.append(card);
+  }
+  grid.replaceChildren(fragment);
+}
+function nhBindCustomEditor(){
+  $("nhCustomBack").onclick=()=>{
+    nhCustomSetMode(false);
+    nhCustomDraft=null;
+    renderCharacterGrid();
+    $("nhOpenCustomCard")?.focus();
+  };
+  $("nhCustomReset").onclick=()=>{
+    nhCustomDraft={...NH_CUSTOM_DEFAULT};
+    nhDrawCustomLook($("nhCustomStage"),nhCustomDraft);
+    nhRenderCustomOptions();
+    nhCustomMessage("Default look previewed. Save to apply it.");
+  };
+  $("nhCustomSave").onclick=()=>{
+    if(!nhCustomDraft)return;
+    const next=nhNormalizeCustomLook(nhCustomDraft);
+    localStorage.setItem(NH_CUSTOM_LOOK_KEY,JSON.stringify(next));
+    nhSavedCustomLook=next;
+    nhEquippedHair=next.hair;
+    nhEquippedEyes=next.eyes;
+    localStorage.setItem(NH_HAIR_EQUIPPED_KEY,nhEquippedHair);
+    localStorage.setItem(NH_EYES_EQUIPPED_KEY,nhEquippedEyes);
+    nhEquipSavedCustomAvatar();
+    nhCustomMessage("Saved and equipped on your dashboard.");
+  };
+  document.querySelectorAll(".nh-avatar-tab").forEach(b=>b.onclick=()=>{
+    if(!nhCustomDraft||!Object.hasOwn(NH_CUSTOM_PARTS,b.dataset.tab))return;
+    nhCustomSection=b.dataset.tab;
+    $("nhCustomOptionGrid").scrollTop=0;
+    nhCustomSetMode(true);
+    nhRenderCustomOptions();
+  });
+}
+
 function renderHomeAvatar(){
   const img = $("nhHomeAvatarImage");
   if(!img) return;
+  const look=$("nhHomeCustomAvatar");
+  img.classList.toggle("hidden",nhCustomIsEquipped);
+  look?.classList.toggle("hidden",!nhCustomIsEquipped);
+  if(nhCustomIsEquipped){
+    nhDrawCustomLook(look,nhSavedCustomLook);
+    return;
+  }
 
  const selectedCharacter = NH_CHARACTERS.find(
   character => character.id === nhEquippedCharacter
@@ -1917,7 +2028,7 @@ function renderCharacterGrid(){
       nhOwnedCharacters.includes(character.id);
 
     const equipped =
-      nhEquippedCharacter === character.id;
+      !nhCustomIsEquipped && nhEquippedCharacter === character.id;
 
     const card = document.createElement("div");
     card.className = "nh-character-card";
@@ -1936,6 +2047,7 @@ function renderCharacterGrid(){
       card.style.cursor = "pointer";
 
       card.onclick = ()=>{
+        nhDeactivateCustomAvatar();
         nhEquippedCharacter = character.id;
         localStorage.setItem(
           NH_AVATAR_EQUIPPED_KEY,
@@ -1948,462 +2060,31 @@ function renderCharacterGrid(){
     }
     grid.appendChild(card);
   });
-const customCard = document.createElement("div");
-customCard.className = "nh-character-card";
-customCard.style.cursor = "pointer";
-
-customCard.innerHTML = `
-  <img src="new-custom-avatar-base.png" alt="Custom Avatar">
-  <strong>🧪 Custom Avatar</strong>
-  <span class="nh-character-status">Customize</span>
-`;
-
-customCard.onclick = ()=>{
-  nhCustomAvatarMode = true;
-
-  $("nhCharacterGrid").classList.add("hidden");
-  $("nhCustomAvatarEditor").classList.remove("hidden");
-
-  // Restore saved equipped hair
-  const preview = document.querySelector(".nh-custom-editor-preview");
-
-  if(preview && nhEquippedHair){
-    let hairLayer = preview.querySelector(".nh-custom-hair-layer");
-
-    if(!hairLayer){
-      hairLayer = document.createElement("img");
-      hairLayer.className = "nh-custom-hair-layer";
-      preview.appendChild(hairLayer);
-    }
-
-    hairLayer.src = `${nhEquippedHair}.png`;
-
-    // Keep Hair 4's special positioning
-    if(nhEquippedHair === "hair4"){
-      hairLayer.style.width = "50%";
-      hairLayer.style.left = "25%";
-    }else{
-      hairLayer.style.width = "";
-      hairLayer.style.left = "";
-    }
-  }
-// Restore saved equipped eyes
-const eyesPreview = document.querySelector(".nh-custom-editor-preview");
-
-if(eyesPreview && nhEquippedEyes){
-  let eyesLayer = eyesPreview.querySelector(".nh-custom-eyes-layer");
-
-  if(!eyesLayer){
-    eyesLayer = document.createElement("img");
-    eyesLayer.className = "nh-custom-eyes-layer";
-    eyesPreview.appendChild(eyesLayer);
-  }
-
-  eyesLayer.src = `${nhEquippedEyes}.png`;
-}
-  
-  renderCustomHairGrid();
-};
- 
-  grid.appendChild(customCard);
-
-}
-const NH_HAIRS = [
-  {id:"hair1", name:"Hair 1", price:0},
-  {id:"hair2", name:"Hair 2", price:150},
-  {id:"hair3", name:"Hair 3", price:200},
-  {id:"hair4", name:"Hair 4", price:250},
-  {id:"hair5", name:"Hair 5", price:300},
-  {id:"hair6", name:"Hair 6", price:350}
-];
-
-const NH_EYES = [
-  {id:"eyes1", name:"Eyes 1", price:0},
-  {id:"eyes2", name:"Eyes 2", price:100},
-  {id:"eyes3", name:"Eyes 3", price:200},
-  {id:"eyes4", name:"Eyes 4", price:200},
-  {id:"eyes5", name:"Eyes 5", price:300},
-  {id:"eyes6", name:"Eyes 6", price:300},
-  {id:"eyes7", name:"Eyes 7", price:350},
-  {id:"eyes8", name:"Eyes 8", price:350}
-];
-
-  const NH_MOUTHS = [
-  {id:"mouth1", name:"Mouth 1"},
-  {id:"mouth2", name:"Mouth 2"},
-  {id:"mouth3", name:"Mouth 3"},
-  {id:"mouth4", name:"Mouth 4"},
-  {id:"mouth5", name:"Mouth 5"},
-  {id:"mouth6", name:"Mouth 6"}
-];
-  
- const NH_CLOTHES = [
-  {id:"clothes1", name:"Clothes 1"},
-  {id:"clothes2", name:"Clothes 2"},
-  {id:"clothes3", name:"Clothes 3"},
-  {id:"clothes4", name:"Clothes 4"},
-  {id:"clothes5", name:"Clothes 5"},
-  {id:"clothes6", name:"Clothes 6"},
-  {id:"clothes7", name:"Clothes 7"},
-  {id:"clothes8", name:"Clothes 8"},
-  {id:"clothes9", name:"Clothes 9"},
-  {id:"clothes10", name:"Clothes 10"},
-  {id:"clothes11", name:"Clothes 11"},
-  {id:"clothes12", name:"Clothes 12"},
-  {id:"clothes13", name:"Clothes 13"},
-  {id:"clothes14", name:"Clothes 14"},
-  {id:"clothes15", name:"Clothes 15"},
-  {id:"clothes16", name:"Clothes 16"},
-  {id:"clothes17", name:"Clothes 17"},
-  {id:"clothes18", name:"Clothes 18"}
-];
-    
-  function renderHairGrid(){
-  const grid = $("nhCharacterGrid");
-  if(!grid) return;
-
-  grid.innerHTML = "";
-
-  NH_HAIRS.forEach(hair=>{
-    const card = document.createElement("div");
-    card.className = "nh-character-card";
-
-    card.innerHTML = `
-      <img src="${hair.id}.png" alt="${hair.name}">
-      <strong>${hair.name}</strong>
-    `;
-
-    grid.appendChild(card);
-  });
-}
-  function renderCustomHairGrid(){
- const grid = $("nhCustomOptionGrid");
-  if(!grid) return;
-
-  grid.innerHTML = "";
-
-  NH_HAIRS.forEach(hair=>{
-    const card = document.createElement("div");
-    card.className = "nh-character-card";
-
-   const owned =
-  hair.price === 0 ||
-  nhOwnedHairs.includes(hair.id);
-
-card.innerHTML = `
-  <img src="${hair.id}.png" alt="${hair.name}">
-  <strong>${hair.name}</strong>
-  <span class="nh-character-status">
-    ${owned ? "✓ Owned" : "🪙 " + hair.price}
-  </span>
-`;
-card.onclick = ()=>{
-
-  // BUY HAIR IF NOT OWNED
-  if(!owned){
-
-    if(adventureCoins < hair.price){
-      alert(`You need ${hair.price} coins to buy ${hair.name}.`);
-      return;
-    }
-
-    const buy = confirm(
-      `Buy ${hair.name} for ${hair.price} coins?`
-    );
-
-    if(!buy) return;
-
-    adventureCoins -= hair.price;
-    nhOwnedHairs.push(hair.id);
-
-    saveAdventure();
-
-    localStorage.setItem(
-      NH_HAIR_OWNED_KEY,
-      JSON.stringify(nhOwnedHairs)
-    );
-
-    if($("avatarCoinValue")){
-      $("avatarCoinValue").textContent = adventureCoins;
-    }
-
-    alert(`${hair.name} purchased!`);
-
-    renderCustomHairGrid();
-    return;
-  }
-
-  // EQUIP OWNED HAIR
-  const preview =
-    document.querySelector(".nh-custom-editor-preview");
-
-  if(!preview) return;
-
-  let hairLayer =
-    preview.querySelector(".nh-custom-hair-layer");
-
-  if(!hairLayer){
-    hairLayer = document.createElement("img");
-    hairLayer.className = "nh-custom-hair-layer";
-    preview.appendChild(hairLayer);
-  }
-
-  hairLayer.src = `${hair.id}.png`;
-  
-// Save equipped hair
-nhEquippedHair = hair.id;
-localStorage.setItem(NH_HAIR_EQUIPPED_KEY, nhEquippedHair);
-  
-  if(hair.id === "hair4"){
-    hairLayer.style.width = "50%";
-    hairLayer.style.left = "25%";
+  const customCard = document.createElement("button");
+  customCard.type="button";
+  customCard.id="nhOpenCustomCard";
+  customCard.className="nh-character-card";
+  if(nhSavedCustomLook){
+    const stage=document.createElement("div");
+    stage.className="nh-look-stage nh-look-card-preview";
+    nhDrawCustomLook(stage,nhSavedCustomLook);
+    customCard.append(stage);
   }else{
-    hairLayer.style.width = "";
-    hairLayer.style.left = "";
+    const img=document.createElement("img");
+    img.src=NH_CUSTOM_BASE_FILE;
+    img.alt="";
+    customCard.append(img);
   }
-};
-    grid.appendChild(card);
-  });
+  const name=document.createElement("strong");
+  name.textContent="🎨 Custom Avatar";
+  const status=document.createElement("span");
+  status.className="nh-character-status";
+  status.textContent=nhCustomIsEquipped?"✓ Equipped":nhSavedCustomLook?"Edit saved look":"Customize";
+  customCard.append(name,status);
+  customCard.onclick=nhOpenCustomAvatar;
+  grid.appendChild(customCard);
 }
-
-  function renderCustomEyesGrid(){
-  const grid = $("nhCustomOptionGrid");
-  if(!grid) return;
-
-  grid.innerHTML = "";
-
-NH_EYES.forEach(eyes=>{
-  const card = document.createElement("div");
-  card.className = "nh-character-card";
-
-  const owned =
-    eyes.price === 0 ||
-    nhOwnedEyes.includes(eyes.id);
-
-  card.innerHTML = `
-    <img src="${eyes.id}.png" alt="${eyes.name}">
-    <strong>${eyes.name}</strong>
-    <span class="nh-character-status">
-      ${owned ? "✓ Owned" : "🪙 " + eyes.price}
-    </span>
-  `;
-  card.onclick = ()=>{
-
-  // BUY EYES IF NOT OWNED
-  if(!owned){
-
-    if(adventureCoins < eyes.price){
-      alert(`You need ${eyes.price} coins to buy ${eyes.name}.`);
-      return;
-    }
-
-    const buy = confirm(
-      `Buy ${eyes.name} for ${eyes.price} coins?`
-    );
-
-    if(!buy) return;
-
-    adventureCoins -= eyes.price;
-    nhOwnedEyes.push(eyes.id);
-
-    saveAdventure();
-
-    localStorage.setItem(
-      NH_EYES_OWNED_KEY,
-      JSON.stringify(nhOwnedEyes)
-    );
-
-    if($("avatarCoinValue")){
-      $("avatarCoinValue").textContent = adventureCoins;
-    }
-
-    alert(`${eyes.name} purchased!`);
-
-    renderCustomEyesGrid();
-    return;
-  }
-
-  // EQUIP OWNED EYES
-  const preview =
-    document.querySelector(".nh-custom-editor-preview");
-
-  if(!preview) return;
-
-  let eyesLayer =
-    preview.querySelector(".nh-custom-eyes-layer");
-
-  if(!eyesLayer){
-    eyesLayer = document.createElement("img");
-    eyesLayer.className = "nh-custom-eyes-layer";
-    preview.appendChild(eyesLayer);
-  }
-
-  eyesLayer.src = `${eyes.id}.png`;
-
-  // Save equipped eyes
-  nhEquippedEyes = eyes.id;
-  localStorage.setItem(
-    NH_EYES_EQUIPPED_KEY,
-    nhEquippedEyes
-  );
-};
-
-    grid.appendChild(card);
-  });
-}
-
-  function renderCustomMouthGrid(){
-  const grid = $("nhCustomOptionGrid");
-  if(!grid) return;
-
-  grid.innerHTML = "";
-
-  NH_MOUTHS.forEach(mouth=>{
-    const card = document.createElement("div");
-    card.className = "nh-character-card";
-
-    card.innerHTML = `
-      <img src="${mouth.id}.png" alt="${mouth.name}">
-      <strong>${mouth.name}</strong>
-    `;
-
-    card.onclick = ()=>{
-      const preview = document.querySelector(".nh-custom-editor-preview");
-      if(!preview) return;
-
-      let mouthLayer = preview.querySelector(".nh-custom-mouth-layer");
-
-      if(!mouthLayer){
-        mouthLayer = document.createElement("img");
-        mouthLayer.className = "nh-custom-mouth-layer";
-        preview.appendChild(mouthLayer);
-      }
-
-      mouthLayer.src = `${mouth.id}.png`;
-    };
-
-    grid.appendChild(card);
-  });
-}
-
-  function renderCustomClothesGrid(){
-  const grid = $("nhCustomOptionGrid");
-  if(!grid) return;
-
-  grid.innerHTML = "";
-
-  NH_CLOTHES.forEach(clothes=>{
-    const card = document.createElement("div");
-    card.className = "nh-character-card";
-
-    card.innerHTML = `
-      <img src="${clothes.id}.png" alt="${clothes.name}">
-      <strong>${clothes.name}</strong>
-    `;
-
-    card.onclick = ()=>{
-      const preview = document.querySelector(".nh-custom-editor-preview");
-      if(!preview) return;
-
-      let clothesLayer = preview.querySelector(".nh-custom-clothes-layer");
-
-      if(!clothesLayer){
-        clothesLayer = document.createElement("img");
-        clothesLayer.className = "nh-custom-clothes-layer";
-        preview.appendChild(clothesLayer);
-      }
-
-      clothesLayer.src = `${clothes.id}.png`;
-    };
-
-    grid.appendChild(card);
-  });
-}
-  
- function renderCustomPantsGrid(){
-  const grid = $("nhCustomOptionGrid");
-  if(!grid) return;
-
-  grid.innerHTML = "";
-
-  const pants = [
-    {id:"pants1", name:"Pants 1"}
-  ];
-
-  pants.forEach(item=>{
-    const card = document.createElement("div");
-    card.className = "nh-character-card";
-
-    card.innerHTML = `
-      <img src="${item.id}.png" alt="${item.name}">
-      <strong>${item.name}</strong>
-    `;
-
-    card.onclick = ()=>{
-      const preview = document.querySelector(".nh-custom-editor-preview");
-      if(!preview) return;
-
-      let pantsLayer = preview.querySelector(".nh-custom-pants-layer");
-
-      if(!pantsLayer){
-        pantsLayer = document.createElement("img");
-        pantsLayer.className = "nh-custom-pants-layer";
-        preview.appendChild(pantsLayer);
-      }
-
-      pantsLayer.src = `${item.id}.png`;
-    };
-
-    grid.appendChild(card);
-  });
-}
-  
-  function renderCustomShoesGrid(){
-  const grid = $("nhCustomOptionGrid");
-  if(!grid) return;
-
-  grid.innerHTML = "";
-
- const shoes = [
-  {id:"shoes1", name:"Shoes 1"},
-  {id:"shoes2", name:"Shoes 2"},
-  {id:"shoes3", name:"Shoes 3"},
-  {id:"shoes4", name:"Shoes 4"},
-  {id:"shoes5", name:"Shoes 5"},
-  {id:"shoes6", name:"Shoes 6"},
-  {id:"shoes7", name:"Shoes 7"},
-  {id:"shoes8", name:"Shoes 8"},
-  {id:"shoes9", name:"Shoes 9"},
-  {id:"shoes10", name:"Shoes 10"}
-];
-
-  shoes.forEach(item=>{
-    const card = document.createElement("div");
-    card.className = "nh-character-card";
-
-    card.innerHTML = `
-      <img src="${item.id}.png" alt="${item.name}">
-      <strong>${item.name}</strong>
-    `;
-
-    card.onclick = ()=>{
-      const preview = document.querySelector(".nh-custom-editor-preview");
-      if(!preview) return;
-
-      let shoesLayer = preview.querySelector(".nh-custom-shoes-layer");
-
-      if(!shoesLayer){
-        shoesLayer = document.createElement("img");
-        shoesLayer.className = "nh-custom-shoes-layer";
-        preview.appendChild(shoesLayer);
-      }
-
-      shoesLayer.src = `${item.id}.png`;
-    };
-
-    grid.appendChild(card);
-  });
-}
+  nhBindCustomEditor();
   renderHomeAvatar();
   renderCharacterGrid();
 
@@ -2458,102 +2139,40 @@ alert(`Message changed! ${fee} coins used.`);
   };
   
 $("avatarBtn").onclick=()=>{
+  nhCustomDraft=null;
+  nhCustomSetMode(false);
+  renderCharacterGrid();
   $("nhAvatarModal").classList.remove("hidden");
 };
-
 $("nhAvatarClose").onclick=()=>{
   $("nhAvatarModal").classList.add("hidden");
+  nhCustomDraft=null;
+  nhCustomSetMode(false);
 };
-  let nhCustomAvatarMode = false;
-  
-document.querySelectorAll(".nh-avatar-tab").forEach(tab=>{
-  tab.onclick=()=>{
-    document.querySelectorAll(".nh-avatar-tab").forEach(btn=>{
-      btn.classList.remove("active");
-    });
-
-    tab.classList.add("active");
-
-   if(tab.dataset.tab === "character"){
-    nhCustomAvatarMode = false;
-    $("nhCustomAvatarEditor").classList.add("hidden");
-    $("nhCharacterGrid").classList.remove("hidden");
-    renderCharacterGrid();
-}
-
-   if(tab.dataset.tab === "hair"){
-    if(nhCustomAvatarMode){
-        $("nhCharacterGrid").classList.add("hidden");
-        $("nhCustomAvatarEditor").classList.remove("hidden");
-        renderCustomHairGrid();
-    }else{
-        $("nhCustomAvatarEditor").classList.add("hidden");
-        $("nhCharacterGrid").classList.remove("hidden");
-        renderHairGrid();
-    }
-}
-    if(tab.dataset.tab === "eyes"){
-  if(nhCustomAvatarMode){
-    $("nhCharacterGrid").classList.add("hidden");
-    $("nhCustomAvatarEditor").classList.remove("hidden");
-    renderCustomEyesGrid();
-  }else{
-    $("nhCustomAvatarEditor").classList.add("hidden");
-    $("nhCharacterGrid").classList.remove("hidden");
-    renderEyesGrid();
-  }
-}
-
-    if(tab.dataset.tab === "mouth"){
-  if(nhCustomAvatarMode){
-    $("nhCharacterGrid").classList.add("hidden");
-    $("nhCustomAvatarEditor").classList.remove("hidden");
-    renderCustomMouthGrid();
-  }else{
-    $("nhCustomAvatarEditor").classList.add("hidden");
-    $("nhCharacterGrid").classList.remove("hidden");
-    renderMouthGrid();
-  }
-}
-
-    if(tab.dataset.tab === "clothes"){
-  if(nhCustomAvatarMode){
-    $("nhCharacterGrid").classList.add("hidden");
-    $("nhCustomAvatarEditor").classList.remove("hidden");
-    renderCustomClothesGrid();
-  }else{
-    $("nhCustomAvatarEditor").classList.add("hidden");
-    $("nhCharacterGrid").classList.remove("hidden");
-  }
-}
-if(tab.dataset.tab === "pants"){
-  if(nhCustomAvatarMode){
-    $("nhCharacterGrid").classList.add("hidden");
-    $("nhCustomAvatarEditor").classList.remove("hidden");
-    renderCustomPantsGrid();
-  }else{
-    $("nhCustomAvatarEditor").classList.add("hidden");
-    $("nhCharacterGrid").classList.remove("hidden");
-  }
-}
-
-if(tab.dataset.tab === "shoes"){
-  if(nhCustomAvatarMode){
-    $("nhCharacterGrid").classList.add("hidden");
-    $("nhCustomAvatarEditor").classList.remove("hidden");
-    renderCustomShoesGrid();
-  }else{
-    $("nhCustomAvatarEditor").classList.add("hidden");
-    $("nhCharacterGrid").classList.remove("hidden");
-  }
-}
-  };
-});
 function renderInventory(){
   const grid = $("nhInventoryGrid");
   if(!grid) return;
 
   grid.innerHTML = "";
+  const wardrobeSummary=$("nhOwnedWardrobeSummary");
+  const boughtIds=new Set(nhOwnedParts("wardrobe"));
+  const bought=Object.values(NH_CUSTOM_PARTS).flat().filter(part=>part.price&&boughtIds.has(part.id));
+  wardrobeSummary.classList.toggle("hidden",!bought.length);
+  wardrobeSummary.textContent=bought.length?"Owned wardrobe: "+bought.map(part=>part.name).join(" · "):"";
+  if(nhSavedCustomLook){
+    const custom=document.createElement("button");
+    custom.type="button";
+    custom.className="nh-inventory-card";
+    const stage=document.createElement("div");
+    stage.className="nh-look-stage nh-look-card-preview";
+    nhDrawCustomLook(stage,nhSavedCustomLook);
+    const label=document.createElement("strong");label.textContent="🎨 Custom Avatar";
+    const status=document.createElement("span");status.className="nh-character-status";
+    status.textContent=nhCustomIsEquipped?"✓ Equipped":"Equip";
+    custom.append(stage,label,status);
+    custom.onclick=()=>{nhEquipSavedCustomAvatar();renderCharacterGrid();renderInventory();};
+    grid.append(custom);
+  }
 
   NH_CHARACTERS
     .filter(character =>
@@ -2561,7 +2180,7 @@ function renderInventory(){
       nhOwnedCharacters.includes(character.id)
     )
     .forEach(character=>{
-      const equipped = nhEquippedCharacter === character.id;
+      const equipped = !nhCustomIsEquipped && nhEquippedCharacter === character.id;
 
       const card = document.createElement("div");
       card.className = "nh-inventory-card";
@@ -2577,7 +2196,8 @@ function renderInventory(){
    card.style.cursor = "pointer";
 
 card.onclick = ()=>{
-  nhEquippedCharacter = character.id;
+  nhDeactivateCustomAvatar();
+        nhEquippedCharacter = character.id;
 
   localStorage.setItem(
     NH_AVATAR_EQUIPPED_KEY,
@@ -2607,7 +2227,7 @@ card.onclick = ()=>{
       nhOwnedCharacters.includes(character.id);
 
     const equipped =
-      nhEquippedCharacter === character.id;
+      !nhCustomIsEquipped && nhEquippedCharacter === character.id;
 
     const card = document.createElement("div");
     card.className = "nh-shop-card";
@@ -2626,7 +2246,8 @@ card.onclick = ()=>{
 
 card.onclick = ()=>{
   if(owned){
-    nhEquippedCharacter = character.id;
+    nhDeactivateCustomAvatar();
+        nhEquippedCharacter = character.id;
     localStorage.setItem(NH_AVATAR_EQUIPPED_KEY, nhEquippedCharacter);
 
     renderHomeAvatar();
@@ -3648,7 +3269,6 @@ body.dark .nh-character-status{background:rgba(62,224,255,.12)}
 body.dark .nh-shop-wallet{background:rgba(255,201,77,.12);border-color:rgba(255,201,77,.4);color:#FFE29A}
 
 /* Custom avatar editor */
-.nh-custom-editor-preview{background:var(--bg);border-radius:20px}
 #nhCustomOptionGrid{gap:12px}
 
 /* ---------- 5. Small screens ---------- */
@@ -3659,8 +3279,68 @@ body.dark .nh-shop-wallet{background:rgba(255,201,77,.12);border-color:rgba(255,
   .nh-character-grid,.nh-shop-grid,.nh-inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .nh-avatar-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;scrollbar-width:none}
   .nh-avatar-tab{flex:0 0 auto}
-  .nh-custom-editor-layout{grid-template-columns:1fr}
 }
+/* Pino Sensei Custom Avatar, scoped to its own editor and layered previews. */
+#nhAvatarModal:not(.nh-is-custom) .nh-avatar-tab:not([data-tab="character"]),
+#nhAvatarModal.nh-is-custom .nh-avatar-tab[data-tab="character"],
+#nhAvatarModal.nh-is-custom .nh-avatar-title {display:none}
+.nh-is-custom .nh-avatar-box{width:min(1040px,96vw)}
+.nh-is-custom .nh-avatar-body{padding:14px 22px 20px}
+.nh-is-custom .nh-avatar-tabs{margin:0 0 12px;gap:6px}
+.nh-is-custom .nh-avatar-tab{padding:7px 10px}
+.nh-avatar-editor-shell{display:grid;grid-template-columns:minmax(200px,290px) 1fr;gap:18px;text-align:left;align-items:start}
+.nh-avatar-studio{position:sticky;top:0;min-width:0;border:1px solid var(--line);padding:10px;border-radius:18px;background:var(--soft)}
+.nh-custom-toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nh-custom-toolbar button,#nhCustomBack{padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer;font:inherit;font-size:.85rem;font-weight:760}
+#nhCustomSave{background:#155eab;color:white;border-color:#155eab}
+#nhCustomStatus{min-height:2.4em;margin:6px 0 0;text-align:center;color:var(--muted);font-size:.8rem}
+#nhCustomBack{margin:0 0 8px}
+.nh-look-stage{position:relative;width:100%;max-width:280px;aspect-ratio:300 / 444;margin:0 auto;isolation:isolate;flex:none}
+#nhHomeAvatar .nh-home-look{height:min(215px,39vw);width:auto;max-width:100%;margin:auto}
+#nhHomeAvatar .nh-home-look.hidden,#nhHomeAvatarImage.hidden{display:none!important}
+.nh-look-card-preview{width:80px;margin:0 auto}
+.nh-look-stage img.nh-look-layer{position:absolute;max-width:none;max-height:none;margin:0;border:0;box-shadow:none;border-radius:0;pointer-events:none;object-fit:contain;height:auto;display:block}
+.nh-look-stage img.nh-look-base{width:90%;height:92.35%;top:3.83%;left:5%;transform:scale(1.05);z-index:0}
+.nh-look-stage img.nh-look-hair{width:56%;top:-.23%;left:22%;z-index:5}
+.nh-look-stage img.nh-look-hair[data-part="hair4"]{width:50%;left:25%}
+.nh-look-stage img.nh-look-eyes{width:41%;top:20%;left:29.5%;z-index:3}
+.nh-look-stage img.nh-look-mouth{width:16%;top:27%;left:42.5%;z-index:4}
+.nh-look-stage img.nh-look-clothes{width:54%;height:42%;top:28%;left:23.5%;transform:scaleX(.96) scaleY(1.12);z-index:2}
+.nh-look-stage img.nh-look-pants{width:70%;height:39%;top:49%;left:15%;z-index:1}
+.nh-look-stage img.nh-look-shoes{width:50%;height:20%;top:77.5%;left:24%;z-index:4}
+.nh-look-stage img.nh-look-face{width:37%;top:23.5%;left:31.5%;z-index:4}
+.nh-look-stage img.nh-look-accessories{width:36.7%;top:19.5%;left:31.65%;z-index:6}
+.nh-look-stage img.nh-look-accessories[data-part="star-hair-clip"]{width:16%;top:12.9%;left:28%}
+.nh-look-stage img.nh-look-accessories[data-part="gold-earring"]{width:9.5%;top:27.8%;left:64.2%}
+#nhCustomOptionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;align-content:start}
+.nh-look-option{min-height:81px;padding:6px;display:grid;grid-template-rows:43px auto auto;place-items:center;gap:2px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer;font:inherit;line-height:1.15;text-align:center}
+.nh-look-option img{width:100%;height:43px;object-fit:contain}
+.nh-look-option strong,.nh-look-option small{font-size:.78rem}
+.nh-look-option[aria-pressed="true"]{outline:2px solid #1883cb;outline-offset:-2px;background:var(--soft)}
+.nh-look-none{font-size:1.6rem;color:var(--muted)}
+@media(max-width:700px){
+ .nh-is-custom .nh-avatar-body{padding:10px}
+ .nh-is-custom .nh-avatar-tabs{gap:4px;flex-wrap:wrap;overflow:visible;justify-content:center}
+ .nh-is-custom .nh-avatar-tab{padding:6px;font-size:.76rem}
+ .nh-avatar-editor-shell{grid-template-columns:minmax(108px,.88fr) minmax(0,1.4fr);gap:8px}
+ .nh-avatar-studio{padding:5px}
+ #nhCustomOptionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .nh-look-option{padding:4px;min-height:67px;grid-template-rows:35px auto auto}
+ .nh-look-option img{height:35px}
+}
+
+.nh-look-stage img.nh-look-accessories[data-part="amber-aviators"]{width:36.2%;top:19.85%;left:31.9%;}
+.nh-look-stage img.nh-look-accessories[data-part="pearl-studs"]{width:40.1%;top:26.1%;left:29.95%;}
+.nh-look-stage img.nh-look-accessories[data-part="midnight-headphones"]{width:47%;top:5.05%;left:26.5%;}
+.nh-look-stage img.nh-look-accessories[data-part="rose-bow-tie"]{width:14.1%;top:34.85%;left:42.95%;}
+.nh-look-stage img.nh-look-accessories[data-part="racing-headband"]{width:38%;top:9.7%;left:30.7%;}
+.nh-look-stage img.nh-look-accessories[data-part="rocket-lapel-pin"]{width:7.9%;top:40.9%;left:40.5%;}
+#nhCustomOptionGrid{max-height:min(54dvh,480px);overflow-y:auto;overscroll-behavior:contain;padding:3px;scrollbar-gutter:stable}
+@media(max-width:700px){#nhCustomOptionGrid{max-height:min(54dvh,465px)}}
+
+.nh-custom-wallet{font-size:.85rem;font-weight:750;text-align:center;color:var(--text);margin:1px 0 5px}
+.nh-look-option small{min-height:.9em}
+.nh-owned-wardrobe{padding:10px 12px;margin:0 0 14px;border-radius:10px;background:var(--soft);text-align:left;font-size:.87rem}
 </style>
 </body>
 </html>
