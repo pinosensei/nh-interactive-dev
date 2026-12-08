@@ -1444,6 +1444,7 @@ const PORTAL_DATA={"nh1": {"label": "Grade 7", "title": "JHS Textbook 1", "units
 
 </script>
 <script src="smart-sentences.js"></script>
+<script src="nh3-fill-practice.js"></script>
 <script>
 
 const $=id=>document.getElementById(id);
@@ -1628,7 +1629,16 @@ function nextSpeed(){speedCurrent=shuffle(words)[0];$("speedPrompt").textContent
 function startHangman(){const c=shuffle(words)[0],answer=en(c).toLowerCase();let guessed=new Set(),mistakes=0;$("hangmanMeaning").textContent=jp(c);$("hangmanFeedback").textContent="";$("hangmanLetters").innerHTML="";const display=()=>{$("hangmanWord").textContent=[...answer].map(ch=>/[a-z]/.test(ch)?(guessed.has(ch)?ch:"_"):ch).join(" ");$("hangmanMistakes").textContent=mistakes;const won=[...answer].every(ch=>!/[a-z]/.test(ch)||guessed.has(ch));if(won){$("hangmanFeedback").textContent="You got it!";addXP(15);markStudied(c);clearWrongWord(c);document.querySelectorAll("#hangmanLetters button").forEach(b=>b.disabled=true)}if(mistakes>=6){$("hangmanFeedback").textContent=`Answer: ${en(c)}`;markWrong(c);document.querySelectorAll("#hangmanLetters button").forEach(b=>b.disabled=true)}};"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(letter=>{const b=document.createElement("button");b.textContent=letter;b.onclick=()=>{b.disabled=true;const ch=letter.toLowerCase();guessed.add(ch);if(!answer.includes(ch))mistakes++;display()};$("hangmanLetters").appendChild(b)});display()}
 
 function startFill(){
-  const usable=words.filter(raw=>{
+  // NH3's practice-only examples do not mutate the shared vocabulary or saved word identities.
+  const nh3Practice=grade==="nh3"&&window.NH3_FILL_PRACTICE;
+  const source=nh3Practice?words.flatMap(raw=>{
+    const x=W(raw);
+    const addition=Object.prototype.hasOwnProperty.call(nh3Practice,x.id)?nh3Practice[x.id]:null;
+    if(addition)return [{...x,...addition}];
+    // Do not make "Practice using [word]..." into an exercise.
+    return /^(?:Practice using|We use)/i.test(x.exampleEN||example(x))?[]:[raw];
+  }):words;
+  const usable=source.filter(raw=>{
     const x=W(raw);
     if(x.fillBlankEN)return true;
     if(!example(x))return false;
