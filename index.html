@@ -1644,6 +1644,19 @@ const ADVENTURE_WORLDS=[
 {id:"nh3",icon:"🏰",name:"Grade 9 Adventure",ja:"3年生アドベンチャー",desc:"Practice selected JHS Textbook 3 units.",className:"world-castle",enemy:"Castle Knight",boss:"Vocabulary Dragon",bossIcon:"🐉"}
 ];
 function saveAdventure(){localStorage.setItem("adventureCoins",adventureCoins);localStorage.setItem("adventureProgressV2",JSON.stringify(adventureProgress));}
+// Dec 23: coins are shared with Pino Kart. Read the saved number again before this page can save an old one.
+function nhSyncCoinsFromStorage(){
+  const n=Number(localStorage.getItem("adventureCoins"));
+  if(!Number.isSafeInteger(n)||n<0||n===adventureCoins)return;
+  adventureCoins=n;
+  try{updateStats();renderDashboard()}catch(_){}
+  const a=document.getElementById("avatarCoinValue");if(a)a.textContent=adventureCoins;
+  const w=document.getElementById("coinValue");if(w)w.textContent=adventureCoins;
+}
+window.addEventListener("storage",e=>{if(e.key==="adventureCoins")nhSyncCoinsFromStorage()});
+window.addEventListener("pageshow",nhSyncCoinsFromStorage);
+window.addEventListener("focus",nhSyncCoinsFromStorage);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)nhSyncCoinsFromStorage()});
 function getUnitWords(gradeId,unitNumbers){const d=PORTAL_DATA[gradeId];return unitNumbers.flatMap(n=>(d.units[String(n)]?.words||[])).map(W);}
 function getAdventurePool(){if(activeWorld==="ultimate")return ["nh1","nh2","nh3"].flatMap(id=>Object.values(PORTAL_DATA[id].units||{}).flatMap(u=>u.words||[])).map(W);return getUnitWords(activeWorld,selectedAdventureUnits);}
 function renderAdventure(){$("coinValue").textContent=adventureCoins;$("worldGrid").innerHTML="";const w=ADVENTURE_WORLDS[0],card=document.createElement("button");card.className=`world-card ${w.className}`;card.innerHTML=`<div class="world-icon">${w.icon}</div><h2>${w.name}</h2><b>${w.ja}</b><p>${w.desc}</p><div class="world-progress"><i style="width:${Math.min(100,(adventureProgress.ultimate||0)/4*100)}%"></i></div><small>${adventureProgress.ultimate||0} / 4 stages cleared · Grades 7–9 mixed</small>`;card.onclick=openUltimateAdventure;$("worldGrid").appendChild(card);}
