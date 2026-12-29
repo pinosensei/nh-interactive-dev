@@ -191,15 +191,20 @@ const SMART_NH2_U4_USED={};
  const normalize=s=>String(s||"").trim().toLowerCase().replace(/’/g,"'").replace(/\s+/g," ");
  const pool=[];
  Object.values(PORTAL_DATA.nh2?.units||{}).forEach(u=>(u.words||[]).forEach(w=>pool.push(w)));
+ // Unit rebuilds used to search only the unit lists. Extra lessons such as
+ // "My School and School Life" and "A Glass of Milk" already store the textbook meanings.
+ (PORTAL_DATA.nh2?.extras||[]).forEach(ex=>(ex.words||[]).forEach(w=>pool.push(w)));
  function rebuild(labels,unitNo){
    const used={};
    const rebuilt=labels.map((label,i)=>{
      const key=normalize(label);
      const matches=pool.filter(w=>normalize(w.english||w.word)===key);
+     const withMeaning=matches.filter(w=>String(w.japanese||"").trim());
+     const choices=withMeaning.length?withMeaning:matches;
      const n=used[key]||0;
      used[key]=n+1;
-     const src=matches[Math.min(n,Math.max(0,matches.length-1))];
-     return src ? Object.assign({},src,{id:`NH2-U${String(unitNo).padStart(2,"0")}-${String(i+1).padStart(3,"0")}`,english:label})
+     const src=choices[Math.min(n,Math.max(0,choices.length-1))];
+     return src ? Object.assign({},src,{id:`NH2-U${String(unitNo).padStart(2,"0")}-${String(i+1).padStart(3,"0")}`,english:label,japanese:String(src.japanese||"").trim()})
                 : {id:`NH2-U${String(unitNo).padStart(2,"0")}-${String(i+1).padStart(3,"0")}`,english:label,japanese:"",reading:"",example:""};
    });
    PORTAL_DATA.nh2.units[String(unitNo)].words=rebuilt;
