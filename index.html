@@ -1282,6 +1282,273 @@ overflow-y:auto;
   </div>
 </div>
 <!-- END NH SHOP SYSTEM -->
+
+<!-- NH HOW TO USE GUIDE (Dec 2026): reads the saved language only, saves nothing -->
+<style>
+#nhGuideModal{position:fixed;inset:0;z-index:15000;background:rgba(10,28,46,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+#nhGuideModal.hidden{display:none!important}
+.nh-guide-box{background:var(--card);color:var(--text);width:100%;max-width:860px;max-height:min(90vh,900px);border-radius:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.nh-guide-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 8px}
+.nh-guide-head h2{margin:0;font-size:1.5rem;line-height:1.2}
+.nh-guide-head small{color:var(--muted);display:block;margin-top:3px}
+#nhGuideClose{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer}
+.nh-guide-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:8px 22px 14px;border-bottom:1px solid var(--line)}
+.nh-guide-tab{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.nh-guide-tab small{font-weight:600;color:var(--muted);margin-left:4px}
+.nh-guide-tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.nh-guide-tab.active small{color:rgba(255,255,255,.85)}
+.nh-guide-tab:focus-visible,#nhGuideClose:focus-visible,.nh-guide-go button:focus-visible,.nh-guide-foot button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.nh-guide-body{overflow-y:auto;padding:18px 22px 6px;-webkit-overflow-scrolling:touch}
+.nh-guide-intro{margin:0 0 14px;font-size:1.05rem;line-height:1.5}
+.nh-guide-intro .ja,.nh-guide-row .ja{display:block;color:var(--muted);font-size:.92em;margin-top:2px}
+.nh-guide-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.nh-guide-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;background:var(--soft);border-radius:16px;padding:12px 14px;line-height:1.5}
+.nh-guide-ico{font-size:1.6rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.nh-guide-row b{display:block}
+.nh-guide-row.warn{background:#fff3d6;color:#4a3608}
+.nh-guide-row.warn .ja{color:#6b5320}
+body.dark .nh-guide-row.warn{background:#4a3b18;color:#fff3d6}
+body.dark .nh-guide-row.warn .ja{color:#e9d9ad}
+.nh-guide-go{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.nh-guide-go button{min-height:44px}
+.nh-guide-foot{display:flex;justify-content:space-between;gap:10px;padding:12px 22px 18px;border-top:1px solid var(--line)}
+.nh-guide-foot button{min-height:44px}
+.nh-guide-home-btn{background:#fff6d8!important;color:#5b4200!important;border:2px solid #f2cf63!important}
+body.dark .nh-guide-home-btn{background:#4a3b18!important;color:#fff3d6!important;border-color:#a98a2e!important}
+body.ja-only .nh-guide-tab small,body.en-only .nh-guide-tab small{display:none}
+@media(max-width:640px){
+  #nhGuideModal{padding:0;align-items:stretch}
+  .nh-guide-box{max-height:none;height:100%;border-radius:0;border:0}
+  .nh-guide-head{padding:14px 16px 6px}
+  .nh-guide-tabs{flex-wrap:nowrap;overflow-x:auto;padding:6px 16px 12px;scroll-snap-type:x proximity}
+  .nh-guide-tab{scroll-snap-align:start;flex:none}
+  .nh-guide-body{padding:14px 16px 6px}
+  .nh-guide-row{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:10px 12px}
+  .nh-guide-ico{width:40px;height:40px;font-size:1.35rem}
+  .nh-guide-foot{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.nh-guide-body{scroll-behavior:auto}}
+</style>
+
+<div id="nhGuideModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="nhGuideTitle">
+  <div class="nh-guide-box">
+    <div class="nh-guide-head">
+      <div>
+        <h2 id="nhGuideTitle">❓ How to use NH Interactive</h2>
+        <small id="nhGuideSub">使い方ガイド</small>
+      </div>
+      <button id="nhGuideClose" type="button" aria-label="Close / とじる">×</button>
+    </div>
+    <div id="nhGuideTabs" class="nh-guide-tabs" role="tablist"></div>
+    <div id="nhGuideBody" class="nh-guide-body" role="tabpanel"></div>
+    <div class="nh-guide-foot">
+      <button id="nhGuidePrev" type="button" class="secondary-btn">←</button>
+      <button id="nhGuideNext" type="button" class="primary-btn">→</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // Guide text. Each row: [icon, English, Japanese, optional "warn"].
+  const TABS=[
+    {id:"start",icon:"🚀",en:"Start",ja:"はじめに",
+     intro:["NH Interactive helps you learn the words in your JHS English textbook. Here is how to start.","NH Interactiveは、中学校の英語の教科書の単語を楽しく勉強できるサイトです。はじめ方を見てみよう。"],
+     rows:[
+      ["🌏","Choose your language: 日本語, English + 日本語, or English. You can change it any time with the 🌏 button.","言語をえらぼう：日本語、English + 日本語、English。🌏ボタンでいつでも変えられます。"],
+      ["🏠","The home page shows your level, XP, study streak, today's missions and your trophies.","ホーム画面では、レベル、XP、連続学習日数、今日のミッション、トロフィーが見られます。"],
+      ["📚","Tap 📚 Browse Textbooks, pick your grade, then pick a unit to study.","「📚 Browse Textbooks」を押して、学年をえらび、勉強する単元をえらぼう。"],
+      ["▶️","Next time, tap ▶ Continue Learning to go back to the unit you studied last.","次からは「▶ Continue Learning」を押すと、前に勉強した単元にもどれます。"],
+      ["🏠","Lost? Tap 🏠 Home, or the NH Interactive name at the top, to go back to the home page.","まよったら「🏠 Home」か、いちばん上の「NH Interactive」を押すと、ホームにもどれます。"],
+      ["💾","Your progress is saved on this tablet, in this browser. Use the same tablet and browser every time, and don't clear the browser's data.","記録はこのタブレットのこのブラウザに保存されます。毎回同じタブレットとブラウザを使って、ブラウザのデータは消さないでね。","warn"],
+      ["📝","Student registration is optional. Ask your teacher before you fill it in.","生徒登録は任意です。入力する前に先生に聞いてね。"]
+     ]},
+    {id:"buttons",icon:"🔘",en:"Buttons",ja:"ボタン",
+     intro:["These buttons are at the top of every page.","どのページでも、いちばん上にあるボタンです。"],
+     rows:[
+      ["⭐","XP: points you get for right answers.","XP：正解するともらえるポイント。"],
+      ["🏅","Lv.: your level. It goes up every 250 XP.","Lv.：レベル。250 XPごとに上がります。"],
+      ["🔥","Day: how many days in a row you have studied.","day：何日つづけて勉強したか。"],
+      ["🪙","Your coins. You can spend them in the Shop.","コイン。ショップで使えます。"],
+      ["👤","Avatar: choose or make your character.","アバター：キャラクターをえらぶ・作る。"],
+      ["🛍️","Shop: buy characters with your coins.","ショップ：コインでキャラクターを買う。"],
+      ["🎒","Inventory: the characters you own.","持ち物：持っているキャラクター。"],
+      ["🌏","Language: 日本語, English + 日本語, or English.","言語：日本語、English + 日本語、English。"],
+      ["🔊","Sound on or off. 🔇 means the sound is off.","音のオン・オフ。🔇は音がオフです。"],
+      ["☀️","Light screen or dark screen (🌙).","明るい画面・暗い画面（🌙）。"],
+      ["❓","This guide. Open it any time!","この使い方ガイド。いつでも開けます！"]
+     ]},
+    {id:"study",icon:"📚",en:"Study",ja:"勉強",
+     intro:["Pick a textbook and a unit, then choose a way to practice. Right answers give you XP.","教科書と単元をえらんで、練習のしかたをえらぼう。正解するとXPがもらえます。"],
+     rows:[
+      ["🃏","Flashcards: tap a card to see the meaning and hear the word. EN → JP changes the card direction. Tap ☆ to save a word to Favorites.","フラッシュカード：カードを押すと意味が見られて、発音も聞けます。「EN → JP」でカードの向きが変わります。☆を押すとお気に入りに保存。"],
+      ["🎯","Quiz: choose the right English word. +10 XP each.","クイズ：正しい英単語をえらぶ。1問 +10 XP。"],
+      ["⌨️","Spelling: type the English word. +12 XP each.","スペリング：英単語を入力する。1問 +12 XP。"],
+      ["🔗","Matching: match English and Japanese. +8 XP for each pair.","マッチング：英語と日本語を組み合わせる。1組 +8 XP。"],
+      ["🧠","Memory: turn over cards and find the pairs. +10 XP for each pair.","メモリー：カードをめくってペアをさがす。1組 +10 XP。"],
+      ["⚡","Speed: answer as many as you can before time runs out. +3 XP each.","スピード：時間内にできるだけたくさん答える。1問 +3 XP。"],
+      ["🎲","Hangman: guess the letters of the word. You can miss 6 times. +15 XP for each word.","ハングマン：単語の文字を当てる。まちがいは6回まで。1語 +15 XP。"],
+      ["📝","Fill Blank: type the missing word in the sentence. +12 XP each.","穴埋め：文のぬけている単語を入力する。1問 +12 XP。"],
+      ["❤️","Favorites: the words you saved with ☆.","お気に入り：☆で保存した単語。"],
+      ["❌","Review Wrong: the words you missed. Practice them again!","まちがい直し：まちがえた単語。もう一度練習しよう！"],
+      ["↺","Reset Unit erases your progress for that unit. Only tap it if you really want to start again.","「↺ Reset Unit」は、その単元の記録を消します。本当に最初からやり直したいときだけ押してね。","warn"]
+     ],
+     go:[{act:"books",en:"📚 Go to the textbooks",ja:"教科書へ"}]},
+    {id:"progress",icon:"⭐",en:"My progress",ja:"記録",
+     intro:["Here is how to check how you are doing.","自分の進み具合をチェックする方法です。"],
+     rows:[
+      ["⭐","XP: you get XP for every right answer. Every 250 XP, your level goes up!","XP：正解するたびにもらえます。250 XPごとにレベルアップ！"],
+      ["🔥","Study streak: study every day to make your streak longer.","連続学習日数：毎日勉強すると、数がふえます。"],
+      ["✅","Today's Missions: three goals on the home page. Finish them for +100 XP, once a day.","今日のミッション：ホーム画面にある3つの目標。クリアすると +100 XP（1日1回）。"],
+      ["🏆","Achievements: 8 trophies to unlock. The ones you don't have yet show 🔒.","実績：8つのトロフィー。まだ取っていないものは🔒です。"],
+      ["📊","Unit progress: inside a unit, the bar shows how many words you have studied.","単元の進み具合：単元の中のバーで、勉強した単語の数がわかります。"],
+      ["🪙","Coins: win them in Adventure, the Speaking Quiz and Pino Kart. On this tablet, NH Interactive and Pino Kart use the same coins.","コイン：アドベンチャー、スピーキングクイズ、ピノカートでもらえます。このタブレットでは、NH Interactiveとピノカートで同じコインを使います。"]
+     ],
+     go:[{act:"home",en:"🏠 See my dashboard",ja:"ダッシュボードを見る"}]},
+    {id:"adventure",icon:"🌍",en:"Adventure",ja:"アドベンチャー",
+     intro:["Fight monsters with English words!","英単語でモンスターとたたかおう！"],
+     rows:[
+      ["🌍","Tap 🌍 Ultimate Adventure on the home page.","ホームの「🌍 Ultimate Adventure」を押そう。"],
+      ["🗺️","Choose a world. Ultimate Adventure mixes words from all grades. In the Grade 7, 8 and 9 worlds, you choose your units first.","ワールドをえらぶ。Ultimate Adventureは全学年の単語がまざります。1〜3年生のワールドでは、先に単元をえらびます。"],
+      ["⚔️","Read the Japanese and choose the right English word. Each right answer is an attack and gives +10 XP.","日本語を読んで、正しい英単語をえらぼう。正解すると攻撃！ +10 XP。"],
+      ["❤️","You have 7 lives. A wrong answer loses one life. Words you miss go to Review Wrong.","ライフは7つ。まちがえると1つへります。まちがえた単語は「まちがい直し」に入ります。"],
+      ["⭐","Stage 1 has 20 questions, Stage 2 has 30, Stage 3 has 40, and the Boss has 50. Clear a stage to open the next one.","ステージ1は20問、ステージ2は30問、ステージ3は40問、ボスは50問。クリアすると次のステージが開きます。"],
+      ["🪙","Coins for clearing: Stage 1 = 40, Stage 2 = 80, Stage 3 = 120, Boss = 150.","クリアでもらえるコイン：ステージ1は40、ステージ2は80、ステージ3は120、ボスは150。"]
+     ],
+     go:[{act:"click",target:"adventureBtn",en:"🌍 Open Adventure",ja:"アドベンチャーを開く"}]},
+    {id:"speaking",icon:"🎤",en:"Speaking",ja:"スピーキング",
+     intro:["Talk in English with the computer!","コンピューターと英語で話そう！"],
+     rows:[
+      ["🎤","Tap 🎤 Speaking Quiz on the home page.","ホームの「🎤 Speaking Quiz」を押そう。"],
+      ["💬","Choose Beginner or Advanced, a topic, and the voice speed.","Beginner（やさしい）かAdvanced（長く話す）、話題、話す速さをえらぶ。"],
+      ["🔓","If the tablet asks to use the microphone, tap Allow.","マイクを使ってよいかきかれたら、「許可」を押してね。"],
+      ["🗣️","Tap 🎤 Tap to Speak and answer in a full English sentence. Tap 🔊 to hear the question again.","「🎤 Tap to Speak」を押して、英語の文で答えよう。🔊で質問をもう一度聞けます。"],
+      ["❤️","Beginner: 20 picture questions and 7 lives. You get 🪙 5 coins for each right answer, but only when you finish the game.","Beginner：絵の問題が20問、ライフは7つ。正解1問で🪙5コイン。ただし、最後までクリアしたときだけもらえます。"],
+      ["🤫","Speak clearly, in a quiet place.","静かな場所で、はっきり話そう。"]
+     ],
+     go:[{act:"click",target:"speakingHomeBtn",en:"🎤 Open Speaking Quiz",ja:"スピーキングクイズを開く"}]},
+    {id:"play",icon:"👥",en:"Play together",ja:"みんなで",
+     intro:["Play with your classmates, or race in Pino Kart.","クラスのみんなとあそんだり、ピノカートでレースしよう。"],
+     rows:[
+      ["👥","Play Multiplayer: type a nickname, then make a room or join a friend's room with its password. Race to answer the words!","Play Multiplayer：ニックネームを入れて、ルームを作るか、パスワードで友だちのルームに入ろう。単語レースで勝負！"],
+      ["😊","Use your own, kind nickname.","自分らしい、やさしいニックネームを使おう。"],
+      ["🏎️","Pino Kart: a kart racing game with English questions. Coins you win there are added to your NH Interactive coins.","ピノカート：英語の問題に答えながら走るカートレース。そこでもらったコインは、NH Interactiveのコインにも入ります。"],
+      ["↩️","To come back here, use the browser's back button.","ここにもどるときは、ブラウザの「戻る」ボタンを使おう。"]
+     ]},
+    {id:"avatar",icon:"👤",en:"Avatar & Shop",ja:"アバター・ショップ",
+     intro:["Make your character and spend your coins.","キャラクターを作って、コインを使おう。"],
+     rows:[
+      ["👤","Tap 👤 to choose a character, or make your own avatar: hair, clothes, eyes, shoes and more.","👤を押してキャラクターをえらぶか、自分だけのアバターを作ろう（髪、服、目、くつなど）。"],
+      ["💾","When you make your own avatar, tap Save & Equip to wear your new look.","自分のアバターを作ったら、「Save & Equip」を押すと新しい見た目になります。"],
+      ["🛍️","Shop: buy new characters with your coins.","ショップ：コインで新しいキャラクターを買う。"],
+      ["🎒","Inventory: see the characters you own and choose one.","持ち物：持っているキャラクターを見て、えらべます。"],
+      ["🪙","Some clothes for your own avatar cost coins too.","自分のアバターの服にも、コインが必要なものがあります。"]
+     ],
+     go:[{act:"click",target:"avatarBtn",en:"👤 Open Avatar",ja:"アバターを開く"},{act:"click",target:"shopBtn",en:"🛍️ Open Shop",ja:"ショップを開く"}]},
+    {id:"help",icon:"💡",en:"Help",ja:"こまったとき",
+     intro:["Something not working? Try these first.","うまくいかないときは、まずこれをためしてね。"],
+     rows:[
+      ["🔇","No sound? Check that the button at the top shows 🔊, and turn up the tablet's volume.","音が出ない？ 上のボタンが🔊になっているか、タブレットの音量を確認しよう。"],
+      ["🎤","Microphone not working? Allow the microphone for this site, and speak a little closer.","マイクが使えない？ このサイトのマイクを許可して、少し近くで話そう。"],
+      ["💾","Progress gone? Check that you are on the same tablet and the same browser. Private (secret) browsing does not save.","記録が消えた？ 同じタブレット・同じブラウザか確認しよう。プライベート（シークレット）モードでは保存されません。"],
+      ["🔄","Page stuck? Reload the page. Your saved progress stays.","画面が動かない？ ページを再読み込みしよう。保存した記録はそのままです。"],
+      ["👨‍🏫","The Teacher Portal at the bottom of the home page is only for teachers.","ホーム画面のいちばん下の「Teacher Portal」は、先生専用です。"],
+      ["🙋","Still stuck? Ask your teacher.","それでもこまったら、先生に聞いてね。"]
+     ]}
+  ];
+
+  const $=id=>document.getElementById(id);
+  const modal=$("nhGuideModal");
+  if(!modal)return;
+  let current=0,lastFocus=null;
+
+  function mode(){
+    try{const v=localStorage.getItem("portalLanguage");return v==="en"||v==="ja"?v:"bi";}catch(e){return "bi";}
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function words(en,ja,m){
+    if(m==="en")return esc(en);
+    if(m==="ja")return esc(ja);
+    return esc(en)+'<span class="ja" lang="ja">'+esc(ja)+'</span>';
+  }
+  function label(t,m){
+    if(m==="en")return esc(t.en);
+    if(m==="ja")return esc(t.ja);
+    return esc(t.en)+'<small lang="ja">'+esc(t.ja)+'</small>';
+  }
+  function render(){
+    const m=mode(),t=TABS[current];
+    $("nhGuideTitle").textContent=m==="ja"?"❓ NH Interactiveの使い方":"❓ How to use NH Interactive";
+    $("nhGuideSub").textContent=m==="en"?"Tap a topic to learn about it.":m==="ja"?"知りたいところを押してね。":"Tap a topic. / 知りたいところを押してね。";
+    $("nhGuideTabs").innerHTML=TABS.map((x,i)=>'<button type="button" role="tab" class="nh-guide-tab'+(i===current?' active':'')+'" aria-selected="'+(i===current)+'" data-i="'+i+'">'+x.icon+' '+label(x,m)+'</button>').join("");
+    const rows=t.rows.map(r=>'<li class="nh-guide-row'+(r[3]==="warn"?' warn':'')+'"><span class="nh-guide-ico" aria-hidden="true">'+r[0]+'</span><span>'+words(r[1],r[2],m)+'</span></li>').join("");
+    const go=(t.go||[]).map((g,i)=>'<button type="button" class="primary-btn" data-go="'+i+'">'+(m==="ja"?esc(g.ja):m==="en"?esc(g.en):esc(g.en)+' / '+esc(g.ja))+'</button>').join("");
+    $("nhGuideBody").innerHTML='<p class="nh-guide-intro">'+words(t.intro[0],t.intro[1],m)+'</p><ul class="nh-guide-list">'+rows+'</ul>'+(go?'<div class="nh-guide-go">'+go+'</div>':'');
+    $("nhGuideBody").scrollTop=0;
+    const prev=TABS[current-1],next=TABS[current+1];
+    $("nhGuidePrev").disabled=!prev;$("nhGuidePrev").style.visibility=prev?"visible":"hidden";
+    $("nhGuidePrev").innerHTML=prev?"← "+prev.icon+" "+label(prev,m==="bi"?"en":m):"←";
+    $("nhGuideNext").innerHTML=next?next.icon+" "+label(next,m==="bi"?"en":m)+" →":(m==="ja"?"✓ とじる":m==="en"?"✓ Done":"✓ Done / とじる");
+    const active=$("nhGuideTabs").querySelector(".active");
+    if(active&&active.scrollIntoView)active.scrollIntoView({block:"nearest",inline:"nearest"});
+  }
+  function open(tabId){
+    lastFocus=document.activeElement;
+    const i=TABS.findIndex(x=>x.id===tabId);
+    if(i>=0)current=i;
+    render();
+    modal.classList.remove("hidden");
+    setTimeout(()=>{const a=$("nhGuideTabs").querySelector(".active");if(a)a.focus();},30);
+  }
+  function close(){
+    modal.classList.add("hidden");
+    if(lastFocus&&lastFocus.focus)try{lastFocus.focus();}catch(e){}
+  }
+  function goTo(i){if(i>=0&&i<TABS.length){current=i;render();}}
+
+  $("nhGuideTabs").addEventListener("click",e=>{const b=e.target.closest(".nh-guide-tab");if(b)goTo(Number(b.dataset.i));});
+  $("nhGuideTabs").addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();goTo(current+(e.key==="ArrowRight"?1:-1));const a=$("nhGuideTabs").querySelector(".active");if(a)a.focus();}
+  });
+  $("nhGuidePrev").onclick=()=>goTo(current-1);
+  $("nhGuideNext").onclick=()=>{if(current<TABS.length-1)goTo(current+1);else close();};
+  $("nhGuideClose").onclick=close;
+  modal.addEventListener("click",e=>{if(e.target===modal)close();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.classList.contains("hidden"))close();});
+  $("nhGuideBody").addEventListener("click",e=>{
+    const b=e.target.closest("[data-go]");if(!b)return;
+    const g=(TABS[current].go||[])[Number(b.dataset.go)];if(!g)return;
+    close();
+    if(g.act==="click"){const t=$(g.target);if(t)t.click();}
+    else if(g.act==="books"){if(typeof goHome==="function")goHome();const s=$("textbookSection");if(s)setTimeout(()=>s.scrollIntoView({behavior:"smooth"}),60);}
+    else if(g.act==="home"){if(typeof goHome==="function")goHome();window.scrollTo({top:0,behavior:"smooth"});}
+  });
+
+  // ❓ in the top bar, next to the language button
+  const topBtn=document.createElement("button");
+  topBtn.type="button";topBtn.id="nhGuideBtn";topBtn.className="icon-btn";
+  topBtn.title="How to use / 使い方";topBtn.setAttribute("aria-label","How to use / 使い方");
+  topBtn.textContent="❓";
+  topBtn.onclick=()=>open();
+  const lang=$("languageBtn");
+  if(lang&&lang.parentNode)lang.parentNode.insertBefore(topBtn,lang);
+
+  // Big button on the dashboard, after Pino Kart
+  const homeBtn=document.createElement("button");
+  homeBtn.type="button";homeBtn.id="nhGuideHomeBtn";homeBtn.className="adventure-btn nh-guide-home-btn";
+  function homeLabel(){const m=mode();homeBtn.textContent=m==="en"?"❓ How to use":m==="ja"?"❓ 使い方":"❓ How to use / 使い方";}
+  homeLabel();
+  homeBtn.onclick=()=>open("start");
+  const kart=$("pinoKartBtn");
+  if(kart&&kart.parentNode)kart.parentNode.insertBefore(homeBtn,kart.nextSibling);
+  else{const a=document.querySelector(".dashboard-actions");if(a)a.appendChild(homeBtn);}
+  document.querySelectorAll(".language-option").forEach(b=>b.addEventListener("click",()=>setTimeout(homeLabel,0)));
+
+  window.nhOpenGuide=open;
+})();
+</script>
+<!-- END NH HOW TO USE GUIDE -->
 <footer>NH Interactive v1.9.8 · Smart Sentences · Made for classroom learning · Progress is saved on this device</footer>
 <div id="toast" class="toast"></div>
 <script>
@@ -3421,7 +3688,7 @@ body.dark .nh-shop-wallet{background:rgba(255,201,77,.12);border-color:rgba(255,
 </style>
 <script>
 (function(){
-  const modalIds=["languageSettings","nhAvatarModal","nhShopModal","nhInventoryModal","studentRegistrationModal","teacherLoginModal","teacherDashboardModal"];
+  const modalIds=["languageSettings","nhAvatarModal","nhShopModal","nhInventoryModal","studentRegistrationModal","teacherLoginModal","teacherDashboardModal","nhGuideModal"];
   const panelIds=["worldGrid","questSetupPanel","stagePanel","battlePanel","speakingSetup","speakingGame"];
   let restoring=false, last="";
   function isOpen(id){const el=document.getElementById(id);return !!(el&&!el.classList.contains("hidden"));}
