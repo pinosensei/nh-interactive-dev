@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
   <title>NH Interactive v1.9.8</title>
   <style>
 :root{
@@ -1051,7 +1052,7 @@ overflow-y:auto;
       <p class="hint">Type the English word.</p>
       <h2 id="spellPrompt"></h2>
       <div class="input-row">
-        <input id="spellInput" type="text" autocomplete="off" placeholder="Type your answer">
+        <input id="spellInput" type="text" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the English word" placeholder="Type your answer">
         <button id="spellCheckBtn" class="primary-btn">Check</button>
       </div>
       <p id="spellFeedback" class="feedback"></p>
@@ -1295,7 +1296,11 @@ const $=id=>document.getElementById(id);
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 const norm=s=>String(s).toLowerCase().trim().replace(/[’']/g,"'").replace(/\s+/g," ");
 const W=w=>Array.isArray(w)?{english:w[0],japanese:w[1],reading:"",emoji:w[2]||"📝",example:w[3]||"",section:"Main Lesson",category:"word",difficulty:1}:typeof w==="string"?{english:w,japanese:"",reading:"",emoji:"📝",example:"",section:"Main Lesson",category:"word",difficulty:1}:w;
-const en=w=>W(w).english, jp=w=>W(w).japanese, emoji=w=>W(w).emoji||"📝", example=w=>W(w).example||"";
+const en=w=>W(w).english, jp=w=>{const t=String(W(w).japanese||"").trim();return t||"（日本語の意味は準備中です）";}, emoji=w=>W(w).emoji||"📝", example=w=>W(w).example||"";
+function spellingNorm(s){return String(s==null?"":s).normalize("NFKC").toLowerCase().replace(/[’‘`´ʼ]/g,"'").replace(/\s+/g," ").trim();}
+function spellingExpand(a){const m=String(a).match(/\(([^)]*)\)/);if(!m)return [a];const pre=a.slice(0,m.index),post=a.slice(m.index+m[0].length),inner=m[1].trim(),head=pre.replace(/\s+$/,"");const out=[];for(const v of [head+post,head+inner+post,head+" "+inner+post])out.push(...spellingExpand(v));return out;}
+function spellingForms(english){const raw=String(english||"");const out=new Set();const add=s=>{const k=spellingNorm(s);if(k)out.add(k);};add(raw);let s=raw.replace(/\s*\(\s*[⇐←=][^)]*\)/g,"").trim();add(s);const alts=/\s\/\s/.test(s)?s.split(/\s+\/\s+/):(s.includes(",")&&!/,\s*[A-Z]/.test(raw)?s.split(/\s*,\s*/):[s]);for(const alt of alts){add(alt);for(const v of spellingExpand(alt))add(v);}return out;}
+function spellingMatches(typed,english){const k=spellingNorm(typed);return k!==""&&spellingForms(english).has(k);}
 let grade=null,unit=null,words=[],xp=Number(localStorage.getItem("portalXP")||0),flashDirection=localStorage.getItem("flashDirection")||"en-jp";
 let studied=new Set(),favorites=new Set(),wrong=new Set();
 let quizItems=[],quizIndex=0,quizScore=0,spellItems=[],spellIndex=0,spellScore=0;
@@ -1353,13 +1358,12 @@ function markWrong(w){wrong.add(wordKey(w));saveSets();updateStats()}
 function clearWrongWord(w){wrong.delete(wordKey(w));saveSets();updateStats()}
 
 function updateStreak(){
-  const today=new Date();
-  const key=today.toISOString().slice(0,10);
+  migrateLocalDateKeys();
+  const key=localDateKey();
   const last=localStorage.getItem("portalLastStudy");
   let streak=Number(localStorage.getItem("portalStreak")||0);
   if(last!==key){
-    const yesterday=new Date(today);yesterday.setDate(today.getDate()-1);
-    streak=last===yesterday.toISOString().slice(0,10)?streak+1:1;
+    streak=last===shiftLocalDateKey(key,-1)?streak+1:1;
     localStorage.setItem("portalLastStudy",key);localStorage.setItem("portalStreak",streak);
   }
   $("streakValue").textContent=streak||1;
@@ -1422,8 +1426,9 @@ function renderFlashcards(arr,container){
     const exampleEN=practice?.exampleEN||x.exampleEN||x.example||"";
     const exampleJP=practice?.exampleJP||x.exampleJP||"";
     const exampleBlock=exampleEN?`<div class="smart-example"><span class="smart-example-label">Example / 例文</span><div class="smart-example-en">${exampleEN}</div>${exampleJP?`<div class="smart-example-jp">${exampleJP}</div>`:""}${x.tip?`<div class="smart-tip">💡 ${x.tip}</div>`:""}</div>`:"";
-    const front=flashDirection==="en-jp"?`<div class="flash-emoji">${x.emoji||"📝"}</div><div class="flash-word">${x.english}</div>${meta}`:`<div class="flash-word">${x.japanese}</div>${reading}${meta}`;
-    const back=flashDirection==="en-jp"?`<div class="flash-word">${x.japanese}</div>${reading}${exampleBlock}`:`<div class="flash-emoji">${x.emoji||"📝"}</div><div class="flash-word">${x.english}</div>${exampleBlock}`;
+    const meaning=jp(x);
+    const front=flashDirection==="en-jp"?`<div class="flash-emoji">${x.emoji||"📝"}</div><div class="flash-word">${x.english}</div>${meta}`:`<div class="flash-word">${meaning}</div>${reading}${meta}`;
+    const back=flashDirection==="en-jp"?`<div class="flash-word">${meaning}</div>${reading}${exampleBlock}`:`<div class="flash-emoji">${x.emoji||"📝"}</div><div class="flash-word">${x.english}</div>${exampleBlock}`;
     card.innerHTML=`<button class="favorite-star" title="Favorite">${fav?"⭐":"☆"}</button><div class="flash-inner"><div class="flash-face" style="background:${colors[i%colors.length]}">${front}</div><div class="flash-face flash-back" style="background:${colors[(i+3)%colors.length]}">${back}</div></div>`;
     card.querySelector(".favorite-star").onclick=e=>{e.stopPropagation();favorites.has(x.english)?favorites.delete(x.english):favorites.add(x.english);saveSets();updateStats();applyFilters()};
     card.onclick=()=>{card.classList.toggle("flipped");markStudied(x);speak(x.english)};
@@ -1462,7 +1467,7 @@ function renderQuiz(){const c=quizItems[quizIndex];if(!c){$("quizPrompt").textCo
 
 function startSpelling(){spellItems=shuffle(words).slice(0,Math.min(30,words.length));spellIndex=0;spellScore=0;renderSpelling()}
 function renderSpelling(){const c=spellItems[spellIndex];if(!c){$("spellPrompt").textContent=`Finished! ${spellScore} / ${spellItems.length}`;$("spellInput").disabled=true;$("spellCheckBtn").disabled=true;$("spellNextBtn").classList.add("hidden");return}$("spellProgress").textContent=`Word ${spellIndex+1} / ${spellItems.length}`;$("spellScore").textContent=`Score: ${spellScore}`;$("spellPrompt").textContent=jp(c);$("spellInput").value="";$("spellInput").disabled=false;$("spellCheckBtn").disabled=false;$("spellFeedback").textContent="";$("spellNextBtn").classList.add("hidden");$("spellInput").focus()}
-function checkSpelling(){const c=spellItems[spellIndex];if(!c)return;const ok=norm($("spellInput").value)===norm(en(c));$("spellInput").disabled=true;$("spellCheckBtn").disabled=true;if(ok){spellScore++;addXP(12);markStudied(c);clearWrongWord(c);$("spellFeedback").textContent="Correct! 正解！";speak(en(c))}else{markWrong(c);$("spellFeedback").textContent=`Answer: ${en(c)}`}$("spellScore").textContent=`Score: ${spellScore}`;$("spellNextBtn").classList.remove("hidden")}
+function checkSpelling(){const c=spellItems[spellIndex];if(!c)return;const ok=spellingMatches($("spellInput").value,en(c));$("spellInput").disabled=true;$("spellCheckBtn").disabled=true;if(ok){spellScore++;addXP(12);markStudied(c);clearWrongWord(c);$("spellFeedback").textContent="Correct! 正解！";speak(en(c))}else{markWrong(c);$("spellFeedback").textContent=`Answer: ${en(c)}`}$("spellScore").textContent=`Score: ${spellScore}`;$("spellNextBtn").classList.remove("hidden")}
 
 function startMatching(){const round=shuffle(words).slice(0,Math.min(6,words.length)),eng=round.map((x,i)=>({text:en(x),id:i,word:en(x)})),jpn=shuffle(round.map((x,i)=>({text:jp(x),id:i,word:en(x)})));$("matchingBoard").innerHTML='<div id="engCol" class="match-column"></div><div id="jpnCol" class="match-column"></div>';let a=null,b=null,count=0;const check=()=>{if(!a||!b)return;if(a.dataset.id===b.dataset.id){a.classList.add("matched");b.classList.add("matched");count++;$("matchingCount").textContent=`${count} / ${round.length}`;addXP(8);markStudied(a.dataset.word)}else{setTimeout(()=>{a?.classList.remove("selected");b?.classList.remove("selected");a=b=null},250);return}a.classList.remove("selected");b.classList.remove("selected");a=b=null};eng.forEach(x=>{const c=document.createElement("button");c.className="match-item";c.textContent=x.text;c.dataset.id=x.id;c.dataset.word=x.word;c.onclick=()=>{document.querySelectorAll("#engCol .match-item").forEach(e=>e.classList.remove("selected"));a=c;c.classList.add("selected");check()};$("engCol").appendChild(c)});jpn.forEach(x=>{const c=document.createElement("button");c.className="match-item";c.textContent=x.text;c.dataset.id=x.id;c.dataset.word=x.word;c.onclick=()=>{document.querySelectorAll("#jpnCol .match-item").forEach(e=>e.classList.remove("selected"));b=c;c.classList.add("selected");check()};$("jpnCol").appendChild(c)});$("matchingCount").textContent=`0 / ${round.length}`}
 
@@ -1516,7 +1521,33 @@ function renderFill(){
 function checkFill(){const c=fillItems[fillIndex];if(!c)return;const x=W(c);const answers=(x.acceptedAnswers&&x.acceptedAnswers.length?x.acceptedAnswers:[x.answer||en(c)]);const typed=norm($("fillInput").value);const ok=answers.some(a=>norm(a)===typed);$("fillInput").disabled=true;$("fillCheckBtn").disabled=true;if(ok){fillScore++;addXP(12);markStudied(c);clearWrongWord(c);$("fillFeedback").textContent="Correct! 正解！"}else{markWrong(c);$("fillFeedback").textContent=`Answer: ${x.answer||answers[0]}`}$("fillScore").textContent=`Score: ${fillScore}`;$("fillNextBtn").classList.remove("hidden")}
 
 
-function getTodayKey(){return new Date().toISOString().slice(0,10)}
+function localDateKey(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`}
+function utcDateKey(date=new Date()){return date.toISOString().slice(0,10)}
+function shiftLocalDateKey(key,days){const [y,m,d]=String(key).split("-").map(Number);return localDateKey(new Date(y,m-1,d+days))}
+function migrateLocalDateKeys(){
+  if(localStorage.getItem("nhLocalDateKeysV1")==="1")return;
+  const now=new Date(),localToday=localDateKey(now),utcToday=utcDateKey(now),localYesterday=shiftLocalDateKey(localToday,-1),utcYesterday=utcDateKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1));
+  const last=localStorage.getItem("portalLastStudy");
+  if(last){
+    if(last===localToday||last===utcToday)localStorage.setItem("portalLastStudy",localToday);
+    else if(last===localYesterday||last===utcYesterday)localStorage.setItem("portalLastStudy",localYesterday);
+  }
+  if(utcToday!==localToday){
+    try{
+      const utcDaily=JSON.parse(localStorage.getItem(`portalDaily-${utcToday}`)||"null");
+      if(utcDaily){
+        const localDaily=Object.assign({words:0,correct:0,games:0,reward:false},JSON.parse(localStorage.getItem(`portalDaily-${localToday}`)||"{}"));
+        localDaily.words=Math.max(Number(localDaily.words)||0,Number(utcDaily.words)||0);
+        localDaily.correct=Math.max(Number(localDaily.correct)||0,Number(utcDaily.correct)||0);
+        localDaily.games=Math.max(Number(localDaily.games)||0,Number(utcDaily.games)||0);
+        localDaily.reward=Boolean(localDaily.reward||utcDaily.reward);
+        localStorage.setItem(`portalDaily-${localToday}`,JSON.stringify(localDaily));
+      }
+    }catch{}
+  }
+  localStorage.setItem("nhLocalDateKeysV1","1");
+}
+function getTodayKey(){return localDateKey()}
 function getDailyData(key=getTodayKey()){
   try{return Object.assign({words:0,correct:0,games:0,reward:false},JSON.parse(localStorage.getItem(`portalDaily-${key}`)||"{}"))}
   catch{return {words:0,correct:0,games:0,reward:false}}
@@ -1621,7 +1652,7 @@ function applyInterfaceLanguage(){
   setHTML("#backHomeBtn",v("home"));setHTML("#backUnitsBtn",v("unitsBack"));setHTML("#unitsView .page-heading p:not(.eyebrow)",v("unitHelp"));
   const ss=document.querySelectorAll("#studyView .stats small");["words","studied","favorites","wrong"].forEach((k,i)=>{if(ss[i])ss[i].innerHTML=v(k)});setHTML(".progress-label b",v("progress"));
   setHTML("#flashcards .game-head h2",v("flip"));setHTML("#flashcards .game-head p",v("flipHelp"));setHTML("#resetProgressBtn",v("reset"));setHTML("#shuffleCardsBtn",v("shuffle"));setHTML("#clearFiltersBtn",v("clear"));
-  document.querySelectorAll(".mode-btn").forEach(btn=>{const small=btn.querySelector("small");if(!small)return;const raw=[...btn.childNodes].find(n=>n.nodeType===3);if(!raw)return;const enLabel=raw.textContent.trim();const jaLabel=small.textContent.trim();btn.innerHTML=mode==="en"?`${btn.textContent.trim().split(/\s/)[0]} ${enLabel}`:mode==="ja"?`${btn.textContent.trim().split(/\s/)[0]} ${jaLabel}`:`${btn.textContent.trim().split(/\s/)[0]} ${enLabel}<small>${jaLabel}</small>`});
+  document.querySelectorAll(".mode-btn").forEach(btn=>{if(!btn.dataset.modeIcon){const small=btn.querySelector("small");const raw=[...btn.childNodes].find(n=>n.nodeType===3);const text=(raw?raw.textContent:btn.childNodes[0]?.textContent||btn.textContent).trim();const parts=text.split(/\s+/);btn.dataset.modeIcon=parts[0]||"";btn.dataset.modeEn=parts.slice(1).join(" ");btn.dataset.modeJa=small?small.textContent.trim():"";}const icon=btn.dataset.modeIcon,enLabel=btn.dataset.modeEn,jaLabel=btn.dataset.modeJa;btn.innerHTML=mode==="en"?`${icon} ${enLabel}`:mode==="ja"?`${icon} ${jaLabel}`:`${icon} ${enLabel}<small>${jaLabel}</small>`;});
   document.querySelectorAll(".language-option").forEach(b=>b.classList.toggle("active",b.dataset.language===mode));
   renderDashboard();
 }
@@ -1669,7 +1700,7 @@ function continueGradeQuest(){if(!selectedAdventureUnits.length)return;$("questS
 function renderStages(){const cleared=adventureProgress[activeWorld]||0;$("stageGrid").innerHTML="";[1,2,3,4].forEach(n=>{const boss=n===4,unlocked=n<=cleared+1,complete=n<=cleared,q=STAGE_QUESTION_COUNTS[n],b=document.createElement("button");b.className=`stage-card${boss?" boss-stage":""}${unlocked?"":" locked"}${complete?" complete":""}`;b.innerHTML=`<div class="stage-icon">${complete?"✅":boss?"🐉":"⭐"}</div><h3>${boss?"Boss Battle":`Stage ${n}`}</h3><small>${q} questions · 7 lives<br>${boss?"ボスバトル":`ステージ ${n}`}</small>`;if(unlocked)b.onclick=()=>startAdventureBattle(n,boss);$("stageGrid").appendChild(b);});}
 function startAdventureBattle(stage,boss){battleIsBoss=Boolean(boss);battleIndex=0;playerLives=7;const questionCount=STAGE_QUESTION_COUNTS[stage],pool=shuffle(getAdventurePool());if(!pool.length){toast("Please choose at least one unit.");return;}battleWords=Array.from({length:questionCount},(_,i)=>pool[i%pool.length]);enemyHealth=questionCount;$("stagePanel").classList.add("hidden");$("battlePanel").classList.remove("hidden");const w=ADVENTURE_WORLDS.find(x=>x.id===activeWorld);$("bossArt").innerHTML=battleIsBoss?w.bossIcon:'<img src="adventure-stage1-monster.png" alt="Ultimate Challenger">';$("enemyName").textContent=battleIsBoss?w.boss:w.enemy;$("battleStageLabel").textContent=battleIsBoss?`BOSS · ${questionCount} QUESTIONS`:`STAGE ${stage} · ${questionCount} QUESTIONS`;$("battleTitle").textContent=battleIsBoss?`${w.boss} Battle`:`${w.enemy} Battle`;$("battlePanel").dataset.stage=String(stage);updateBattleBars();renderBattleQuestion();}
 function updateBattleBars(){const total=battleWords.length||1;$("playerHP").style.width=`${Math.max(0,playerLives/7*100)}%`;$("enemyHP").style.width=`${Math.max(0,enemyHealth/total*100)}%`;$("battleLives").textContent=`Lives: ${"❤️".repeat(Math.max(0,playerLives))}${"🖤".repeat(Math.max(0,7-playerLives))}`;$("battleQuestionCount").textContent=`Question ${Math.min(battleIndex+1,total)} / ${total}`;}
-function renderBattleQuestion(){if(playerLives<=0){finishBattle(false);return;}if(battleIndex>=battleWords.length){finishBattle(true);return;}const current=battleWords[battleIndex],pool=getAdventurePool(),distractors=shuffle(pool.filter(x=>x.english!==current.english)).slice(0,3);$("battlePrompt").textContent=current.japanese;$("battleFeedback").textContent="Choose the correct English word.";$("battleChoices").innerHTML="";shuffle([current,...distractors]).forEach(c=>{const b=document.createElement("button");b.className="choice";b.textContent=c.english;b.onclick=()=>answerBattle(b,c.english===current.english,current);$("battleChoices").appendChild(b);});updateBattleBars();}
+function renderBattleQuestion(){if(playerLives<=0){finishBattle(false);return;}if(battleIndex>=battleWords.length){finishBattle(true);return;}const current=battleWords[battleIndex],pool=getAdventurePool(),distractors=shuffle(pool.filter(x=>x.english!==current.english)).slice(0,3);$("battlePrompt").textContent=jp(current);$("battleFeedback").textContent="Choose the correct English word.";$("battleChoices").innerHTML="";shuffle([current,...distractors]).forEach(c=>{const b=document.createElement("button");b.className="choice";b.textContent=c.english;b.onclick=()=>answerBattle(b,c.english===current.english,current);$("battleChoices").appendChild(b);});updateBattleBars();}
 function answerBattle(btn,correct,word){const buttons=[...document.querySelectorAll("#battleChoices .choice")];buttons.forEach(b=>b.disabled=true);if(correct){enemyHealth=Math.max(0,enemyHealth-1);btn.classList.add("correct");$("battleFeedback").textContent=battleIsBoss?"⚔️ Critical Hit!":"⚔️ Great attack!";}else{btn.classList.add("wrong");const right=buttons.find(b=>norm(b.textContent)===norm(word.english));if(right)right.classList.add("correct");playerLives=Math.max(0,playerLives-1);$("battleFeedback").textContent=`💥 The answer was ${word.english}.`;}battleIndex++;updateBattleBars();try{if(correct){addXP(10);markStudied(word);clearWrongWord(word);}else markWrong(word);}catch(error){console.error("Battle stats error:",error);}setTimeout(()=>{if(playerLives<=0)finishBattle(false);else if(battleIndex>=battleWords.length)finishBattle(true);else renderBattleQuestion();},800);}
 function finishBattle(win){if(win){const stage=Number($("battlePanel").dataset.stage),reward=battleIsBoss?150:stage*40;adventureCoins+=reward;adventureProgress[activeWorld]=Math.max(adventureProgress[activeWorld]||0,stage);saveAdventure();$("battlePrompt").textContent=battleIsBoss?"🏆 BOSS DEFEATED!":"🎉 STAGE CLEAR!";$("battleChoices").innerHTML=`<button class="primary-btn" id="battleContinue">Collect ${reward} coins and continue</button>`;$("battleFeedback").textContent=`You survived ${battleWords.length} questions with ${playerLives} lives left!`;$("battleContinue").onclick=()=>activeWorld==="ultimate"?openUltimateAdventure():continueGradeQuest();}else{$("battlePrompt").textContent="Game Over / ゲームオーバー";$("battleChoices").innerHTML='<button class="primary-btn" id="battleRetry">Retry Battle</button>';$("battleFeedback").textContent=`You used all 7 lives at question ${battleIndex}.`;$("battleRetry").onclick=()=>startAdventureBattle(Number($("battlePanel").dataset.stage),battleIsBoss);}}
 $("adventureBtn").onclick=openAdventure;$("backAdventureHomeBtn").onclick=()=>{showView("homeView");resetAdventurePanels()};$("closeWorldBtn").onclick=()=>{if(activeWorld==="ultimate"){resetAdventurePanels();renderAdventure();}else{$("stagePanel").classList.add("hidden");$("questSetupPanel").classList.remove("hidden");}};$("cancelQuestSetupBtn").onclick=()=>showView("unitsView");$("startGradeQuestBtn").onclick=continueGradeQuest;$("battleExitBtn").onclick=()=>activeWorld==="ultimate"?openUltimateAdventure():continueGradeQuest();
@@ -2077,7 +2108,7 @@ function renderCharacterGrid(){
     card.className = "nh-character-card";
 
     card.innerHTML = `
-     <img src="${character.file || character.id + '.png'}" alt="${character.name}">
+     <img src="${character.file || character.id + '.png'}" alt="${character.name}" loading="lazy">
       <strong>${character.name}</strong>
       <span class="nh-character-status">
         ${equipped ? "✓ Equipped" :
@@ -2116,6 +2147,7 @@ function renderCharacterGrid(){
     const img=document.createElement("img");
     img.src=NH_CUSTOM_BASE_FILE;
     img.alt="";
+    img.loading="lazy";
     customCard.append(img);
   }
   const name=document.createElement("strong");
@@ -2129,7 +2161,7 @@ function renderCharacterGrid(){
 }
   nhBindCustomEditor();
   renderHomeAvatar();
-  renderCharacterGrid();
+  // Character images stay unloaded until the avatar, shop, or inventory screen is opened.
 
   // NH Avatar Speech Bubble
 const SPEECH_KEY = "nhAvatarSpeech_v1";
@@ -2229,7 +2261,7 @@ function renderInventory(){
       card.className = "nh-inventory-card";
 
       card.innerHTML = `
-     <img src="${character.file || character.id + '.png'}" alt="${character.name}">
+     <img src="${character.file || character.id + '.png'}" alt="${character.name}" loading="lazy">
         <strong>${character.name}</strong>
         <span class="nh-character-status">
           ${equipped ? "✓ Equipped" : "✓ Owned"}
@@ -2276,7 +2308,7 @@ card.onclick = ()=>{
     card.className = "nh-shop-card";
 
     card.innerHTML = `
-    <img src="${character.file || character.id + '.png'}" alt="${character.name}">
+    <img src="${character.file || character.id + '.png'}" alt="${character.name}" loading="lazy">
       <strong>${character.name}</strong>
       <span class="nh-character-status">
         ${equipped ? "✓ Equipped" :
@@ -2597,9 +2629,9 @@ el('teacherLoginSubmit').addEventListener('click',async()=>{
 
 <!-- Phase 3 registration preview: local registration with optional Firebase sync under draft rules -->
 <div id="studentRegistrationModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="studentRegTitle"
- style="position:fixed;inset:0;z-index:19000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px">
+ style="position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px">
  <form id="studentRegistrationForm" style="background:white;color:#14314b;width:min(460px,100%);border-radius:22px;padding:28px;box-shadow:0 20px 60px #0004">
-  <h2 id="studentRegTitle">🎓 Student Registration</h2><p>生徒登録 — This preview saves locally and attempts Firebase synchronization when permitted.</p>
+  <h2 id="studentRegTitle">🎓 Student Registration</h2><p>任意の生徒登録 — Optional. You can choose a language and start studying first. This saves locally and attempts Firebase synchronization when permitted.</p>
   <p style="font-size:14px;color:#46627b;margin:0 0 15px">Please enter your first name and family name separately.<br>名前（名）と名字（姓）を別々に入力してください。</p>
   <label for="studentFirstName">First name / 名前（名）</label>
   <input id="studentFirstName" required maxlength="40" autocomplete="given-name" placeholder="Example / 例: Rei" style="display:block;width:100%;padding:12px;margin:7px 0 16px;border:1px solid #aaa;border-radius:10px">
@@ -2638,7 +2670,7 @@ el('teacherLoginSubmit').addEventListener('click',async()=>{
     document.getElementById("studentGrade").value=existing.grade||"";
     document.getElementById("studentSchool").value=existing.school||"";
   }else{
-    modal.classList.remove("hidden");
+    modal.classList.add("hidden");
   }
   document.getElementById("studentRegistrationCancel").addEventListener("click",()=>modal.classList.add("hidden"));
   document.getElementById("studentRegistrationForm").addEventListener("submit",e=>{
@@ -2655,10 +2687,12 @@ el('teacherLoginSubmit').addEventListener('click',async()=>{
   });
   updateGreeting();
   const btn=document.createElement("button");
-  btn.type="button";btn.className="secondary-btn";btn.textContent="✏️ Edit Student Profile";
+  btn.type="button";btn.className="secondary-btn";btn.id="studentProfileBtn";
+  btn.textContent=load()?"✏️ Edit Student Profile":"📝 Optional Student Registration / 任意の生徒登録";
   btn.style.marginTop="10px";
   btn.addEventListener("click",()=>modal.classList.remove("hidden"));
   document.querySelector(".dashboard-actions").appendChild(btn);
+  window.addEventListener("nh-student-profile-saved",()=>{btn.textContent="✏️ Edit Student Profile";});
 })();
 
 /* Speaking Conversation — no existing storage keys modified */
@@ -3385,5 +3419,82 @@ body.dark .nh-shop-wallet{background:rgba(255,201,77,.12);border-color:rgba(255,
 .nh-look-option small{min-height:.9em}
 .nh-owned-wardrobe{padding:10px 12px;margin:0 0 14px;border-radius:10px;background:var(--soft);text-align:left;font-size:.87rem}
 </style>
+<script>
+(function(){
+  const modalIds=["languageSettings","nhAvatarModal","nhShopModal","nhInventoryModal","studentRegistrationModal","teacherLoginModal","teacherDashboardModal"];
+  const panelIds=["worldGrid","questSetupPanel","stagePanel","battlePanel","speakingSetup","speakingGame"];
+  let restoring=false, last="";
+  function isOpen(id){const el=document.getElementById(id);return !!(el&&!el.classList.contains("hidden"));}
+  function snapshot(){
+    return {
+      view:document.querySelector(".view.active")?.id||"homeView",
+      grade:typeof grade==="undefined"?null:grade,
+      unit:typeof unit==="undefined"?null:unit,
+      modals:modalIds.filter(isOpen),
+      panels:panelIds.filter(id=>{const el=document.getElementById(id);return el&&!el.classList.contains("hidden");})
+    };
+  }
+  function keyOf(s){return JSON.stringify(s);}
+  function pushIfChanged(){
+    if(restoring)return;
+    const snap=snapshot(), key=keyOf(snap);
+    if(key===last)return;
+    last=key;
+    history.pushState({nh:snap},"");
+  }
+  function setModal(id, open){
+    const el=document.getElementById(id);
+    if(!el)return;
+    const currently=isOpen(id);
+    if(open===currently)return;
+    if(id==="nhAvatarModal"){ if(open) document.getElementById("avatarBtn")?.click(); else document.getElementById("nhAvatarClose")?.click(); return; }
+    if(id==="nhShopModal"){ if(open) document.getElementById("shopBtn")?.click(); else document.getElementById("nhShopClose")?.click(); return; }
+    if(id==="nhInventoryModal"){ if(open) document.getElementById("inventoryBtn")?.click(); else document.getElementById("nhInventoryClose")?.click(); return; }
+    if(id==="languageSettings"){ if(open) document.getElementById("languageBtn")?.click(); else document.getElementById("closeLanguageSettings")?.click(); return; }
+    if(id==="teacherLoginModal"){ if(open) document.getElementById("teacherPortalBtn")?.click(); else document.getElementById("teacherLoginClose")?.click(); return; }
+    if(id==="teacherDashboardModal"){ if(!open) document.getElementById("teacherDashboardClose")?.click(); return; }
+    el.classList.toggle("hidden", !open);
+  }
+  function restore(snap){
+    if(!snap)return;
+    restoring=true;
+    modalIds.forEach(id=>setModal(id, snap.modals.includes(id)));
+    const view=snap.view||"homeView";
+    if(view==="homeView"){ if(typeof goHome==="function") goHome(); }
+    else if(view==="unitsView" && snap.grade && typeof openGrade==="function") openGrade(snap.grade);
+    else if(view==="studyView" && snap.grade && snap.unit && typeof PORTAL_DATA!=="undefined"){
+      grade=snap.grade;
+      const label=snap.unit;
+      const data=label.startsWith("Unit ")?PORTAL_DATA[snap.grade]?.units?.[label.replace("Unit ","")]:(PORTAL_DATA[snap.grade]?.extras||[]).find(x=>x.title===label);
+      if(data && typeof openContent==="function") openContent(data,label);
+      else if(typeof openGrade==="function") openGrade(snap.grade);
+    }else if(view==="adventureView"){
+      if(typeof showView==="function") showView("adventureView");
+      panelIds.forEach(id=>{
+        if(!id.startsWith("speaking")){
+          const el=document.getElementById(id);
+          if(el) el.classList.toggle("hidden", !snap.panels.includes(id));
+        }
+      });
+    }else if(view==="speakingView"){
+      if(typeof showView==="function") showView("speakingView");
+      const setup=document.getElementById("speakingSetup"), game=document.getElementById("speakingGame");
+      if(setup) setup.classList.toggle("hidden", !snap.panels.includes("speakingSetup"));
+      if(game) game.classList.toggle("hidden", !snap.panels.includes("speakingGame"));
+    }else if(typeof showView==="function") showView(view);
+    last=keyOf(snapshot());
+    restoring=false;
+  }
+  const start=snapshot();
+  last=keyOf(start);
+  history.replaceState({nh:start},"");
+  const observer=new MutationObserver(()=>pushIfChanged());
+  observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+  window.addEventListener("popstate",e=>{
+    if(e.state&&e.state.nh) restore(e.state.nh);
+    else restore(start);
+  });
+})();
+</script>
 </body>
 </html>
