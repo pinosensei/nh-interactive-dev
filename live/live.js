@@ -16,7 +16,7 @@ import { getAuth, setPersistence, browserSessionPersistence, onAuthStateChanged,
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, get, set, update, onValue, onDisconnect, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import * as V from "./vocab.js";
+import * as V from "./vocab.js?v=nh1-u678-20261230";
 import { t, MODE_JA, questionsJa, ordinalEn } from "./strings.js";
 import { checkNickname, checkRoomName } from "./namefilter.js";
 import * as Sp from "./spelling.js";
