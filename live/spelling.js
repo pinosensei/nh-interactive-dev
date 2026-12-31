@@ -2,7 +2,7 @@
 // Pure functions: no DOM, no Firebase, no storage. Reads the vocabulary only.
 // Question direction is always Japanese -> the student types the English.
 import { EXTRA, NOT_EQUIVALENT } from "./spelling-exceptions.js";
-import { isUsable } from "./vocab.js?v=nh-remaining-20261231";
+import { isUsable } from "./vocab.js?v=nh-all-placeholders-20261231";
 
 // ---- tidy-up: capitals, spaces, dots/commas/?/!, apostrophes (’ ' ‘), hyphens and full-width letters do not matter
 const clean = s => String(s == null ? "" : s).normalize("NFKC").toLowerCase().replace(/[’‘`´ʼ]/g, "'").replace(/[‐-―−－]/g, "-");
