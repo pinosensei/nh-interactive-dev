@@ -6,8 +6,8 @@ import { EXCLUDE } from "./spelling-exceptions.js";
 export const PORTAL_URL_LOCAL = "../portal-data.js";
 export const PORTAL_URL = "https://pinosensei.github.io/nh-interactive-dev/portal-data.js";
 // Phase F2: the shared Smart Sentences file (example sentences + the NH2 Unit 5-7 word-list corrections), same file the main page uses.
-export const SENTENCES_URL_LOCAL = "../smart-sentences.js?v=nh-remaining-20261231";
-export const SENTENCES_URL = "https://pinosensei.github.io/nh-interactive-dev/smart-sentences.js?v=nh-remaining-20261231";
+export const SENTENCES_URL_LOCAL = "../smart-sentences.js?v=nh-all-placeholders-20261231";
+export const SENTENCES_URL = "https://pinosensei.github.io/nh-interactive-dev/smart-sentences.js?v=nh-all-placeholders-20261231";
 export const TOTAL = 40;        // questions per race
 export const MAX_UNITS = 4;     // units a host may combine
 export const SCHEMA_VERSION = 1;
